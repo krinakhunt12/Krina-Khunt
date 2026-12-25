@@ -31,3 +31,8 @@ next-env.d.ts
 *.tsbuildinfo
 .env*.local
 .vercel
+
+# Cloudflare
+.open-next/
+.wrangler/
+.dev.vars*

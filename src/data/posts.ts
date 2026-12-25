@@ -61,19 +61,19 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 'my-github-live',
-    title: 'My GitHub, updated every hour',
-    description: 'Public repositories and recent activity, read from the GitHub API and refreshed hourly.',
+    title: 'My GitHub, live',
+    description: 'Public repositories and recent activity, read from the GitHub API when you open the page.',
     date: 'December 22, 2026',
     readTime: '2 min read',
     category: 'Web Development',
     tags: ['GitHub', 'Next.js', 'API'],
     image: '/blog/github.jpg',
     content: `
-      <p>A portfolio goes out of date quietly. This page does not wait for me to edit it: the server asks GitHub for my public repositories and rebuilds the numbers at most once an hour.</p>
+      <p>A portfolio goes out of date quietly. This page does not wait for me to edit it: your browser asks GitHub for my public repositories as the page opens.</p>
       <!--chart:github-->
       <h3>How it stays fresh</h3>
-      <pre><code>await fetch(url, { next: { revalidate: 3600 } });</code></pre>
-      <p>Visitors get a fast prerendered page, and GitHub is not called on every visit. If the request fails, the page says so instead of showing old or made-up figures.</p>
+      <pre><code>await fetch('https://api.github.com/users/krinakhunt12/repos');</code></pre>
+      <p>The article itself is prerendered, so it loads at once and the figures follow. GitHub limits how often one visitor can ask; if the request fails, the page says so instead of showing old or made-up figures.</p>
     `,
   },
 ];

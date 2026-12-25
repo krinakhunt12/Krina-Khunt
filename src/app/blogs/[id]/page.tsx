@@ -11,8 +11,6 @@ import { isoDate } from '@/lib/date';
 type Props = { params: Promise<{ id: string }> };
 
 export const dynamicParams = false;
-// The GitHub figures refresh hourly.
-export const revalidate = 3600;
 export const generateStaticParams = () => BLOG_POSTS.map(p => ({ id: p.id }));
 
 const find = async (params: Props['params']) => {

@@ -1,15 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PROJECTS } from '@/constants';
+import { tally } from '@/lib/tally';
 import { elementForTech } from './elements';
 
 export interface Row { label: string; value: number; before?: number }
-
-const tally = (names: string[]): Row[] => {
-  const count = new Map<string, number>();
-  names.forEach(n => count.set(n, (count.get(n) ?? 0) + 1));
-  return [...count].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value || a.label.localeCompare(b.label));
-};
 
 export const techUsage = () => tally(PROJECTS.flatMap(p => [...new Set(p.tech.map(t => elementForTech(t)?.name ?? t))])).slice(0, 10);
 
@@ -46,26 +41,4 @@ export function themeContrast(): Row[] {
     const v = Object.fromEntries([...body.matchAll(/--p-(\w+):\s*(#[0-9a-f]{6})/gi)].map(m => [m[1], m[2]]));
     return { label: NAMES[id] ?? id, value: Math.round(Math.min(ratio(v.muted, v.card), ratio(v.accent, v.card)) * 10) / 10 };
   }).sort((a, b) => b.value - a.value);
-}
-
-interface Repo { name: string; html_url: string; language: string | null; pushed_at: string; fork: boolean }
-
-/** Public data only; cached for an hour. Returns null if GitHub can't be reached. */
-export async function githubActivity() {
-  try {
-    const res = await fetch('https://api.github.com/users/krinakhunt12/repos?per_page=100&sort=pushed', {
-      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-site' },
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) return null;
-    const repos = ((await res.json()) as Repo[]).filter(r => !r.fork);
-    return {
-      total: repos.length,
-      languages: tally(repos.flatMap(r => (r.language ? [r.language] : []))).slice(0, 8),
-      recent: repos.slice(0, 5),
-      checked: new Date(),
-    };
-  } catch {
-    return null;
-  }
 }
