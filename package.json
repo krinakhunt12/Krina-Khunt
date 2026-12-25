@@ -5,11 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "opennextjs-cloudflare build",
     "lint": "eslint .",
-    "build:cf": "opennextjs-cloudflare build",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "build:cf": "npm run build",
+    "preview": "npm run build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
