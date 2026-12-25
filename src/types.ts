@@ -10,13 +10,6 @@ export interface Project {
   githubUrl: string;
 }
 
-export interface Skill {
-  name: string;
-  level: number;
-  category: 'Frontend' | 'Backend' | 'Database' | 'Tools & DevOps' | 'Design';
-  icon: string;
-}
-
 export interface BlogPost {
   id: string;
   title: string;

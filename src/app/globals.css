@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* ─── Tokens: near-black, warm ivory and champagne gold. Dark is the default; light is the ivory inverse ─── */
+:root {
+  --paper: #0b0e0f;
+  --card: #121413;
+  --ink: #f1f0e9;
+  --muted: #a8a69b;
+  --line: #2b2c25;
+  --accent: #d3b77a;
+  --accent-ink: #14120c;
+  --brass: #d3b77a;
+  --shadow: 0 1px 2px rgb(0 0 0 / .5), 0 20px 48px -22px rgb(0 0 0 / .8);
+
+  --interface: #d3b77a;
+  --server: #e0848a;
+  --data: #ece39a;
+  --intelligence: #74bd93;
+  --craft: #a9bcd6;
+}
+
+[data-theme="light"] {
+  --paper: #f4efe0;
+  --card: #fbf8ee;
+  --ink: #15170f;
+  --muted: #57564b;
+  --line: #ded6bd;
+  --accent: #72571c;
+  --accent-ink: #fbf8ee;
+  --brass: #a8873f;
+  --shadow: 0 1px 2px rgb(40 34 16 / .06), 0 14px 34px -18px rgb(40 34 16 / .22);
+
+  --interface: #72571c;
+  --server: #9c343c;
+  --data: #6a5f0c;
+  --intelligence: #2a6a4a;
+  --craft: #3f5578;
+}
+
+/* One lighter weight scale for the whole site */
+@theme {
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
+  --font-weight-extrabold: 600;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-brass: var(--brass);
+  --font-display: var(--font-syne), var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--paper);
+    background-image: radial-gradient(60rem 32rem at 85% -8rem, color-mix(in srgb, var(--accent) 9%, transparent), transparent);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.025em; text-wrap: balance; }
+  h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
+  h3, h4 { font-weight: 500; }
+  th { font-weight: 500; }
+  b, strong { font-weight: 600; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+  .panel { @apply bg-card border border-line; border-radius: 28px 6px; box-shadow: var(--shadow); }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em];
+    border-radius: 16px 4px;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); filter: brightness(1.06); }
+  .btn-primary { @apply border-accent bg-accent text-accent-ink; }
+  .btn-plain { @apply text-ink; border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-card px-2 py-1 font-mono text-xs; }
+  .field { @apply w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-ink focus:border-accent; }
+
+  /* Element tile: colour comes from the family via --hue */
+  .tile {
+    @apply relative flex aspect-square w-full flex-col justify-between rounded-lg border border-t-[3px] p-1.5 text-left;
+    border-color: color-mix(in srgb, var(--hue) 28%, var(--line));
+    border-top-color: var(--hue);
+    background: var(--card);
+    color: var(--ink);
+    transition: transform .15s ease, background-color .15s ease, opacity .15s ease;
+  }
+  .tile:hover { transform: translateY(-3px); }
+  .tile[aria-pressed="true"] { background: var(--hue); color: var(--card); }
+
+  /* Wide screens: families sit side by side, bottom-aligned, like the real table */
+  .ptable { @apply flex flex-col gap-6; }
+  .pfamily-grid { @apply grid grid-cols-4 gap-2 sm:grid-cols-6; }
+  @media (min-width: 1024px) {
+    .ptable { @apply flex-row items-end gap-3; }
+    .pfamily { flex: var(--cols) 1 0; }
+    .pfamily-grid { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+  }
+
+  .article h2 { @apply mt-10 mb-3 text-2xl font-bold; }
+  .article p, .article ul { @apply mb-5 leading-relaxed; }
+  .article ul { @apply list-disc pl-6; }
+  .article li { @apply mb-2; }
+  .article blockquote { @apply my-8 border-l-4 border-accent pl-5 text-lg italic; }
+  .article pre { @apply my-6 overflow-x-auto rounded-md border border-line bg-card p-4 text-sm; }
+  .article code { @apply font-mono text-[0.9em]; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ─── 3D ─── */
+@layer components {
+  .tile { box-shadow: 0 0 0 0 var(--hue); transform-style: preserve-3d; }
+  .tile:hover, .tile[aria-pressed="true"] {
+    transform: perspective(500px) rotateX(14deg) rotateY(-12deg) translate(-3px, -5px);
+    box-shadow: 0 14px 22px -10px color-mix(in srgb, var(--hue) 55%, transparent);
+  }
+
+  /* Tiles fly in from depth once the table is on screen (only after JS arms it) */
+  .assemble[data-state] .pcell { transition: transform .8s cubic-bezier(.16,1,.3,1), opacity .5s ease; transition-delay: calc(var(--i) * 25ms); }
+  .assemble[data-state="waiting"] .pcell { opacity: 0; transform: perspective(700px) translate3d(0, 60px, -320px) rotateX(70deg) rotateY(calc((var(--i) - 14) * 6deg)); }
+
+  .sphere { @apply relative mx-auto h-[26rem] w-full touch-pan-y select-none overflow-hidden md:h-[34rem]; cursor: grab; }
+  .sphere:active { cursor: grabbing; }
+  .sphere-item { @apply absolute top-1/2 left-1/2 -mt-8 -ml-8 h-16 w-16; will-change: transform; }
+
+  .hero-word { display: inline-block; animation: rise .9s cubic-bezier(.16,1,.3,1) both; transform-origin: 50% 100%; }
+}
+
+@keyframes rise { from { opacity: 0; transform: perspective(600px) rotateX(-80deg) translateY(40px); } }
+
+/* Scroll-driven entrance, where the browser supports it */
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  @keyframes reveal { from { opacity: .2; transform: perspective(900px) translateY(48px) rotateX(10deg); } }
+}
+
+/* ─── Hero: exploded view of the stack ─── */
+@layer components {
+  .stack-scene { @apply flex h-[23rem] items-end justify-center sm:h-[28rem]; perspective: 1600px; }
+  .stack { @apply relative mb-10 h-44 w-44 sm:mb-14 sm:h-56 sm:w-56; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-45deg); --gap: 66px; }
+  .stack[data-open="true"] { --gap: 80px; }
+  .stack-layer {
+    @apply absolute inset-0 flex items-end justify-around rounded-3xl border px-3 pb-2 text-xl font-extrabold;
+    color: var(--hue);
+    border-color: color-mix(in srgb, var(--hue) 55%, transparent);
+    background: color-mix(in srgb, var(--hue) 13%, var(--card));
+    box-shadow: -10px 10px 0 -2px color-mix(in srgb, var(--hue) 30%, var(--card)), -28px 28px 40px -20px rgb(0 0 0 / .25);
+    transform: translateZ(calc(var(--level) * var(--gap)));
+    transition: transform .5s cubic-bezier(.16,1,.3,1), background-color .3s, color .3s;
+    animation: drop .9s cubic-bezier(.16,1,.3,1) backwards;
+    animation-delay: calc(var(--level) * .14s);
+  }
+  .stack-layer[data-active="true"] { background: var(--hue); color: var(--card); transform: translateZ(calc(var(--level) * var(--gap) + 22px)); }
+
+  .dot { @apply inline-block h-3 w-3 rounded-full align-middle; background: var(--hue); }
+  .vertical { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; max-height: 12.5rem; overflow: hidden; }
+
+  /* Project case files: the screenshot sits in a window turned in 3D, and faces you on hover */
+  .case-stage { @apply flex items-center; perspective: 1200px; }
+  .case-window { @apply w-full overflow-hidden rounded-xl border border-line bg-card; transform: rotateY(14deg) rotateX(4deg); box-shadow: -24px 28px 50px -24px rgb(0 0 0 / .6); transition: transform .6s cubic-bezier(.16,1,.3,1); }
+  .case:nth-child(even) .case-window { transform: rotateY(-14deg) rotateX(4deg); box-shadow: 24px 28px 50px -24px rgb(0 0 0 / .6); }
+  .case:hover .case-window, .case:focus-within .case-window { transform: none; }
+}
+
+@keyframes drop { from { opacity: 0; transform: translateZ(calc(var(--level) * var(--gap) + 160px)); } }
+
+/* On roomy screens the featured cases stack like a deck of files */
+@media (min-width: 1024px) and (min-height: 760px) {
+  .case-deck .case { position: sticky; top: calc(5.5rem + var(--i) * 1.25rem); }
+}
