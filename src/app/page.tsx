@@ -9,12 +9,13 @@ import RequestJourney from '@/components/RequestJourney';
 import Terminal from '@/components/Terminal';
 // import ClientWork from '@/components/ClientWork'; // hidden for now
 import Hero from '@/components/Hero';
+import CompoundBuilder from '@/components/CompoundBuilder';
 import PeriodicTable from '@/components/PeriodicTable';
 import Projects from '@/components/Projects';
 import Experience from '@/components/Experience';
 import Contact from '@/components/Contact';
 import SectionHead from '@/components/SectionHead';
-import { BLOG_POSTS, PROCESS_STEPS, SERVICES } from '@/constants';
+import { BLOG_POSTS, PROCESS_STEPS } from '@/constants';
 import { byNewest } from '@/lib/date';
 
 export default function Home() {
@@ -34,15 +35,8 @@ export default function Home() {
         <StackHero />
       </section>
       <section className="wrap py-12">
-        <SectionHead title="What I can build for you" />
-        <div className="grid gap-6 md:grid-cols-3">
-          {SERVICES.map(s => (
-            <div key={s.num} className="panel reveal p-6">
-              <h3 className="text-xl font-bold">{s.title}</h3>
-              <p className="mt-2 text-muted">{s.desc}</p>
-            </div>
-          ))}
-        </div>
+        <SectionHead title="What I can build for you" intro="Mix your own compound. Choose the ingredients and see which of my projects already combine them." />
+        <CompoundBuilder />
       </section>
       <section className="wrap py-16">
         <SectionHead title="What happens when you click" intro="An illustration of one request travelling through a full stack app, using a plant disease check as the example." />

@@ -56,11 +56,10 @@ export default function CookieConsent() {
 
   return (
     <div className="cookie" role="dialog" aria-label="Cookie choices">
-      <p className="font-display text-lg font-semibold">Your cookie choices</p>
-      <p className="mt-1 text-sm text-muted">
-        No ads and no tracking. One cookie stores this answer. If you accept, your browser also remembers your theme and colour.
+      <p className="max-w-2xl text-sm text-muted">
+        <b className="text-ink">Cookies:</b> no ads and no tracking. One cookie stores this answer. If you accept, your browser also remembers your theme and colour.
       </p>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-primary" onClick={() => answer('all')}>Accept</button>
         <button type="button" className="btn btn-plain" onClick={() => answer('essential')}>Essential only</button>
       </div>

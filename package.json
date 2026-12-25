@@ -22,6 +22,7 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@fontsource/bodoni-moda": "^5.3.1",
     "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.10.1",
@@ -33,5 +34,8 @@
     "tailwindcss": "^4.3.5",
     "typescript": "~5.9.3",
     "wrangler": "^4.177.0"
+  },
+  "overrides": {
+    "terser": "^5.51.4"
   }
 }

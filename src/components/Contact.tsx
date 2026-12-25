@@ -13,7 +13,15 @@ const Contact = () => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    data.append('access_key', process.env.NEXT_PUBLIC_CONTACT_KEY!);
+    // A build without the key cannot send, so hand the message to the visitor's email app instead.
+    if (!process.env.NEXT_PUBLIC_CONTACT_KEY) {
+      const subject = encodeURIComponent(`New inquiry: ${data.get('inquiry_type')}`);
+      const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')} (${data.get('email')})`);
+      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+      toast('Opening your email app to send this');
+      return;
+    }
+    data.append('access_key', process.env.NEXT_PUBLIC_CONTACT_KEY);
     data.append('subject', `New inquiry: ${data.get('inquiry_type')}`);
     data.append('from_name', String(data.get('name')));
     setSending(true);
@@ -42,9 +50,11 @@ const Contact = () => {
       </div>
 
       <form onSubmit={submit} className="panel space-y-4 p-6 md:p-8">
+        {/* Honeypot: people never see it, and web3forms drops anything that ticks it */}
+        <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block text-sm font-semibold">Name<input className="field mt-1 font-normal" name="name" autoComplete="name" required /></label>
-          <label className="block text-sm font-semibold">Email<input className="field mt-1 font-normal" type="email" name="email" autoComplete="email" required /></label>
+          <label className="block text-sm font-semibold">Name<input className="field mt-1 font-normal" name="name" autoComplete="name" maxLength={100} required /></label>
+          <label className="block text-sm font-semibold">Email<input className="field mt-1 font-normal" type="email" name="email" autoComplete="email" maxLength={200} required /></label>
         </div>
         <label className="block text-sm font-semibold">What is it about?
           <select className="field mt-1 font-normal" name="inquiry_type" required defaultValue="">
@@ -52,7 +62,7 @@ const Contact = () => {
             {INQUIRIES.map(o => <option key={o}>{o}</option>)}
           </select>
         </label>
-        <label className="block text-sm font-semibold">Message<textarea className="field mt-1 font-normal" name="message" rows={5} required /></label>
+        <label className="block text-sm font-semibold">Message<textarea className="field mt-1 font-normal" name="message" rows={5} maxLength={5000} required /></label>
         <button type="submit" disabled={sending} className="btn btn-primary w-full disabled:opacity-60">{sending ? 'Sending…' : 'Send message'}</button>
       </form>
     </div>

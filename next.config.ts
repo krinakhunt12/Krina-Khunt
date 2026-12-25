@@ -1,5 +1,36 @@
 import type { NextConfig } from 'next';
 
+const contactApi = process.env.NEXT_PUBLIC_CONTACT_API ?? process.env.VITE_CONTACT_API ?? 'https://api.web3forms.com/submit';
+const contactKey = process.env.NEXT_PUBLIC_CONTACT_KEY ?? process.env.VITE_CONTACT_KEY ?? '';
+if (!contactKey && process.env.NODE_ENV === 'production') {
+  console.warn('\n⚠ NEXT_PUBLIC_CONTACT_KEY is not set: the contact form will fall back to opening an email.\n');
+}
+
+// What a page may load. Inline scripts stay allowed because the pages are static, so they cannot carry a nonce.
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  `connect-src 'self' https://api.github.com ${new URL(contactApi).origin}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+
+const securityHeaders = Object.entries({
+  'Content-Security-Policy': csp,
+  'Strict-Transport-Security': 'max-age=63072000',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+}).map(([key, value]) => ({ key, value }));
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { qualities: [75, 90] },
@@ -7,17 +38,14 @@ const nextConfig: NextConfig = {
     const retired = ['nextjs-app-router-seo', 'css-3d-without-a-library', 'typescript-patterns-react', 'leafguard-ai-agriculture', 'fastapi-react-converters', 'openai-playground-integration', 'ai-powered-mern-stack', 'computer-vision-crop-management', 'mern-stack-scale', 'google-cloud-skills-boost', 'ai-agents-autonomous-future', 'ui-ux-microinteractions', 'crop-yield-prediction-ai'];
     return retired.map(id => ({ source: `/blogs/${id}`, destination: '/blogs', permanent: true }));
   },
-  // Images, icons and the CV: reuse for a day, then refresh quietly. Built JS and CSS are already cached by Next.
+  // For pages. Files in public/ are served by Cloudflare itself and take theirs from public/_headers.
   async headers() {
-    return [{
-      source: '/:file*.(png|jpg|jpeg|webp|svg|ico|pdf)',
-      headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
-    }];
+    return [{ source: '/:path*', headers: securityHeaders }];
   },
   // The VITE_* fallbacks keep the contact form working with existing hosting settings.
   env: {
-    NEXT_PUBLIC_CONTACT_API: process.env.NEXT_PUBLIC_CONTACT_API ?? process.env.VITE_CONTACT_API ?? 'https://api.web3forms.com/submit',
-    NEXT_PUBLIC_CONTACT_KEY: process.env.NEXT_PUBLIC_CONTACT_KEY ?? process.env.VITE_CONTACT_KEY ?? '',
+    NEXT_PUBLIC_CONTACT_API: contactApi,
+    NEXT_PUBLIC_CONTACT_KEY: contactKey,
   },
 };
 

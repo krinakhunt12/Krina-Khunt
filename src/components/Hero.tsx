@@ -27,8 +27,8 @@ export default function Hero() {
             <span className="hero-signature blur-word" style={{ animationDelay: '.3s' }}>Krina Khunt</span>
           </h1>
           <p className="mt-6 max-w-lg text-muted">
-            Software engineer who crafts maintainable, high-performance solutions with clean architecture.
-            Every line of code is written with purpose.
+            I&apos;m a full stack developer in Ahmedabad. I build React and Node.js apps, and train the model
+            when the problem needs one.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/projects" className="btn btn-primary">Explore work</Link>
