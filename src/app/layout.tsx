@@ -1,14 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Syne } from 'next/font/google';
+import { Bodoni_Moda, Manrope } from 'next/font/google';
 import { Toaster } from 'react-hot-toast';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import CookieConsent from '@/components/CookieConsent';
 import JsonLd from '@/components/JsonLd';
+import PointerEffects from '@/components/bits/PointerEffects';
+import ScrollEffects from '@/components/bits/ScrollEffects';
 import { SITE, pageMeta } from '@/lib/site';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const syne = Syne({ subsets: ['latin'], variable: '--font-syne', display: 'swap' });
+const signature = Bodoni_Moda({ subsets: ['latin'], style: 'italic', variable: '--font-signature', display: 'swap' });
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' });
 
 export const metadata: Metadata = {
   ...pageMeta('Full Stack Developer', SITE.description, '/'),
@@ -26,12 +29,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0b0e0f',
+  themeColor: '#090b0b',
   colorScheme: 'dark light',
 };
 
 // Runs before paint so the saved theme never flashes.
-const themeScript = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light')t='dark';var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t})()`;
+const themeScript = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light')t='dark';var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;try{var p=localStorage.getItem('palette');if(p)r.dataset.palette=p}catch(e){}})()`;
 
 const identity = {
   '@context': 'https://schema.org',
@@ -51,7 +54,7 @@ const identity = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${syne.variable}`} suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang="en" className={`${manrope.variable} ${signature.variable}`} suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: writing`} href="/rss.xml" />
@@ -59,9 +62,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd data={identity} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Skip to content</a>
+        <PointerEffects />
+        <ScrollEffects />
         <Navbar />
         <div id="main">{children}</div>
         <Footer />
+        <CookieConsent />
         <Toaster position="bottom-right" toastOptions={{ style: { background: 'var(--card)', color: 'var(--ink)', border: '1px solid var(--line)' } }} />
       </body>
     </html>

@@ -1,3 +1,4 @@
+import PageFacts from '@/components/PageFacts';
 import JsonLd from '@/components/JsonLd';
 import ProjectList from '@/components/Projects';
 import SectionHead from '@/components/SectionHead';
@@ -17,12 +18,15 @@ const list = {
 
 export default function Projects() {
   return (
-    <main className="wrap pt-32">
+    <main className="pt-28">
       <JsonLd data={breadcrumbs(['Projects', '/projects'])} />
       <JsonLd data={list} />
-      <SectionHead page title="Projects" intro="Select an element on any card to see what else uses it." />
+      <div className="wrap">
+        <SectionHead page title="Projects" intro="Ten projects, each with what it does and what it is built with." />
+        <PageFacts word="Projects" facts={[['Projects', PROJECTS.length], ['With a live site', PROJECTS.filter(p => !p.liveUrl.includes('github.com')).length], ['Full stack', PROJECTS.filter(p => p.category === 'fullstack').length]]} />
+      </div>
       <ProjectList />
-      <section className="pt-24">
+      <section className="wrap pt-24">
         <SectionHead title="From idea to launch" />
         <ol className="grid gap-6 md:grid-cols-4">
           {PROCESS_STEPS.map(p => (

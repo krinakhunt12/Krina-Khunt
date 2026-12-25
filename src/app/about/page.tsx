@@ -1,4 +1,6 @@
-import Image from 'next/image';
+import Lanyard from '@/components/bits/Lanyard';
+import PageFacts from '@/components/PageFacts';
+import Timeline from '@/components/Timeline';
 import Experience from '@/components/Experience';
 import JsonLd from '@/components/JsonLd';
 import SectionHead from '@/components/SectionHead';
@@ -9,9 +11,11 @@ export const metadata = pageMeta('About: experience and education', 'Krina Khunt
 
 export default function About() {
   return (
-    <main className="wrap pt-32">
+    <main className="wrap pt-28">
       <JsonLd data={breadcrumbs(['About', '/about'])} />
       <SectionHead page title="About me" intro="A developer who likes the interface and the model behind it equally." />
+
+      <PageFacts word="About" facts={[['Based in', 'Ahmedabad'], ['Working since', '2025'], ['Certifications', CERTIFICATIONS.length]]} />
 
       <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-8">
@@ -22,8 +26,13 @@ export default function About() {
             </div>
           ))}
         </div>
-        <Image src="/about-image.png" alt="A dark desk with a monitor showing code, a laptop and a snake plant" width={1024} height={1024} sizes="(max-width: 1024px) 100vw, 480px" className="panel h-fit w-full" />
+        <Lanyard />
       </div>
+
+      <section className="pt-24">
+        <SectionHead title="The path so far" intro="The line draws itself as you scroll." />
+        <Timeline />
+      </section>
 
       <section className="pt-24">
         <SectionHead title="Experience" />

@@ -1,3 +1,4 @@
+import LocalTime from '@/components/LocalTime';
 import ContactForm from '@/components/Contact';
 import JsonLd from '@/components/JsonLd';
 import SectionHead from '@/components/SectionHead';
@@ -14,10 +15,11 @@ const faq = {
 
 export default function Contact() {
   return (
-    <main className="wrap pt-32">
+    <main className="wrap pt-28">
       <JsonLd data={breadcrumbs(['Contact', '/contact'])} />
       <JsonLd data={faq} />
       <SectionHead page title="Contact" />
+      <p className="mb-10 inline-flex items-center gap-3 border border-line bg-card px-5 py-3 text-sm"><i className="h-2 w-2 animate-pulse rounded-full bg-accent" />My local time in Ahmedabad: <LocalTime /></p>
       <ContactForm />
       <section className="max-w-3xl pt-24">
         <SectionHead title="Common questions" />

@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
+import PostChart from '@/components/PostChart';
 import { BLOG_POSTS } from '@/constants';
 import { SITE, absolute, breadcrumbs, pageMeta } from '@/lib/site';
 import { isoDate } from '@/lib/date';
@@ -10,6 +11,8 @@ import { isoDate } from '@/lib/date';
 type Props = { params: Promise<{ id: string }> };
 
 export const dynamicParams = false;
+// The GitHub figures refresh hourly.
+export const revalidate = 3600;
 export const generateStaticParams = () => BLOG_POSTS.map(p => ({ id: p.id }));
 
 const find = async (params: Props['params']) => {
@@ -35,7 +38,7 @@ export default async function BlogPost({ params }: Props) {
   const html = post.content.replace(/<(\/?)h3>/g, '<$1h2>');
 
   return (
-    <main className="wrap pt-32">
+    <main className="wrap pt-28">
       <JsonLd data={breadcrumbs(['Writing', '/blogs'], [post.title, `/blogs/${post.id}`])} />
       <JsonLd data={{
         '@context': 'https://schema.org', '@type': 'BlogPosting',
@@ -52,7 +55,12 @@ export default async function BlogPost({ params }: Props) {
         <div className="panel relative my-10 aspect-[16/9] overflow-hidden">
           <Image src={post.image} alt="" fill preload sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
         </div>
-        <div className="article" dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="article">
+          {/* Text and chart markers alternate after splitting */}
+          {html.split(/<!--chart:(\w+)-->/).map((part, i) => (i % 2
+            ? <PostChart key={i} name={part} />
+            : <div key={i} dangerouslySetInnerHTML={{ __html: part }} />))}
+        </div>
         <ul className="mt-10 flex flex-wrap gap-2">
           {post.tags.map(t => <li key={t} className="chip">{t}</li>)}
         </ul>

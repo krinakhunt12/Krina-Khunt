@@ -1,0 +1,93 @@
+/*
+ * Colour themes. Each one is just these values; the site builds everything else from them.
+ * To change the default, move another block's values into :root.
+ */
+
+/* Moderno, near-black with warm tan */
+:root[data-palette="moderno"] {
+  --p-bg: #0e0e0e;
+  --p-card: #171717;
+  --p-accent: #c99b63;
+  --p-muted: #a3a3a3;
+  --p-text: #f5f5f5;
+  --p-deep: #855a26;
+  --p-line: #2a2a2a;
+}
+
+/* 1. Black + Dusty Rose */
+:root[data-palette="rose"] {
+  --p-bg: #0d0b0c;
+  --p-card: #1c171a;
+  --p-accent: #d8a0ad;
+  --p-muted: #a8a0a5;
+  --p-text: #faf5f7;
+  --p-deep: #8c4556;
+  --p-line: #33292e;
+}
+
+/* 2. Black + Acid Lime */
+:root[data-palette="lime"] {
+  --p-bg: #0a0a0a;
+  --p-card: #161616;
+  --p-accent: #d4f478;
+  --p-muted: #a3a3a3;
+  --p-text: #f5f5f5;
+  --p-deep: #4a6308;
+  --p-line: #2a2a2a;
+}
+
+/* 3. Black + Muted Lavender */
+:root[data-palette="lavender"] {
+  --p-bg: #0c0c0e;
+  --p-card: #18181c;
+  --p-accent: #b8a1e3;
+  --p-muted: #a1a1aa;
+  --p-text: #f5f3ff;
+  --p-deep: #5b3fa6;
+  --p-line: #2c2c33;
+}
+
+/* 4. Black + Burnt Orange */
+:root[data-palette="orange"] {
+  --p-bg: #0a0a0a;
+  --p-card: #171717;
+  --p-accent: #e89560;
+  --p-muted: #a3a3a3;
+  --p-text: #faf9f6;
+  --p-deep: #99470f;
+  --p-line: #2a2a2a;
+}
+
+/* 5. Black + Sage Green */
+:root[data-palette="sage"] {
+  --p-bg: #0b0d0c;
+  --p-card: #171b18;
+  --p-accent: #a3c9a8;
+  --p-muted: #9ca3af;
+  --p-text: #f4f5f0;
+  --p-deep: #386343;
+  --p-line: #29302b;
+}
+
+/* 6. Black + Butter Yellow */
+:root[data-palette="butter"] {
+  --p-bg: #0a0a0a;
+  --p-card: #171717;
+  --p-accent: #f5df8e;
+  --p-muted: #a3a3a3;
+  --p-text: #fafafa;
+  --p-deep: #705800;
+  --p-line: #2a2a2a;
+}
+
+/* 7. Black + Ice Mint (default) */
+:root,
+:root[data-palette="mint"] {
+  --p-bg: #090b0b;
+  --p-card: #141918;
+  --p-accent: #99e2d0;
+  --p-muted: #9ca3af;
+  --p-text: #f4f8f7;
+  --p-deep: #106754;
+  --p-line: #26302e;
+}

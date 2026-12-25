@@ -1,42 +1,66 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { PROJECTS } from '@/constants';
-import StackHero from './StackHero';
+import CountUp from './bits/CountUp';
+import RipplePortrait from './bits/RipplePortrait';
+import RotatingText from './bits/RotatingText';
+
+/** Words come into focus one after another. */
+const words = (text: string, start: number) => text.split(' ').map((word, i) => (
+  <span key={word + i}><span className="blur-word" style={{ animationDelay: `${(start + i) * 0.12}s` }}>{word}</span>{' '}</span>
+));
+
+const ORBIT = [['Re', 'React'], ['Nx', 'Next.js'], ['Nd', 'Node.js'], ['Py', 'Python']];
 
 export default function Hero() {
   return (
-    <section className="wrap grid items-center gap-10 pt-28 pb-16 md:grid-cols-[1.15fr_1fr] md:pt-32">
-      <div>
-        <div className="mb-7 flex items-center gap-4">
-          <Image src="/girl.png" alt="Illustrated portrait of Krina Khunt" width={72} height={72} preload className="h-[72px] w-[72px] rounded-full border border-brass bg-white object-cover object-top" />
-          <p className="text-sm">
-            <b className="block text-base">Krina Khunt</b>
-            <span className="text-muted">Full stack developer · Ahmedabad</span>
+    <section className="hero">
+      {/* Oversized outline of the name, sitting behind everything */}
+      <p className="hero-ghost" aria-hidden="true">Developer</p>
+      <div className="wrap relative grid items-center gap-12 pt-28 pb-16 lg:grid-cols-[1.35fr_1fr]">
+        <div>
+          <p className="kicker flex items-center gap-3">
+            <span className="h-px w-10 bg-accent" />
+            <RotatingText words={['AI enthusiast', 'Full stack developer', 'Computer vision learner']} />
           </p>
+          <h1 className="display mt-5">
+            <span className="block">{words('Crafted by', 0)}</span>
+            <span className="hero-signature blur-word" style={{ animationDelay: '.3s' }}>Krina Khunt</span>
+          </h1>
+          <p className="mt-6 max-w-lg text-muted">
+            Software engineer who crafts maintainable, high-performance solutions with clean architecture.
+            Every line of code is written with purpose.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/projects" className="btn btn-primary">Explore work</Link>
+            <Link href="/contact" className="btn btn-plain">Let&apos;s talk</Link>
+            <a href="/Krina-Khunt-CV.pdf" download className="btn btn-plain">Download CV</a>
+          </div>
+          <dl className="mt-10 flex flex-wrap gap-6 border-t border-line pt-5 sm:gap-10">
+            {[
+              { label: 'Projects', value: <><CountUp value={PROJECTS.length} />+</> },
+              { label: 'Years of experience', value: '1+' },
+              { label: 'Open to opportunities', value: 'Now' },
+            ].map(stat => (
+              <div key={stat.label} className="flex flex-col-reverse">
+                <dt className="text-xs uppercase tracking-wider text-muted">{stat.label}</dt>
+                <dd className="font-display text-3xl font-semibold">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <h1 className="text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
-          <span className="sr-only">Krina Khunt, full stack developer: </span>
-          <span className="hero-word">From the first pixel</span>{' '}
-          <span className="hero-word text-accent" style={{ animationDelay: '.15s' }}>to the trained model.</span>
-        </h1>
-        <p className="mt-6 max-w-xl text-lg text-muted">
-          I build web applications with React, Next.js and Node.js, and add machine learning where it helps,
-          like spotting plant disease from a photo of a leaf.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/projects" className="btn btn-primary">See my projects</Link>
-          <a href="/Krina-Khunt-CV.pdf" download className="btn btn-plain">Download CV</a>
-        </div>
-        <dl className="mt-10 flex gap-10 border-t border-line pt-5">
-          {[[String(PROJECTS.length), 'projects'], ['2025', 'at Codesmiths since'], ['9.65', 'B.Tech CPI']].map(([value, label]) => (
-            <div key={label} className="flex flex-col-reverse">
-              <dt className="text-sm text-muted">{label}</dt>
-              <dd className="text-3xl font-extrabold">{value}</dd>
-            </div>
+
+        <div className="hero-stage">
+          <div className="hero-arch"><RipplePortrait /></div>
+          <svg className="hero-seal" viewBox="0 0 120 120" aria-hidden="true">
+            <path id="seal" fill="none" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" />
+            <text><textPath href="#seal" textLength="286">OPEN TO OPPORTUNITIES • AHMEDABAD • </textPath></text>
+            <text x="60" y="68" textAnchor="middle" className="hero-seal-mark">Kk</text>
+          </svg>
+          {ORBIT.map(([symbol, name], i) => (
+            <Link key={symbol} href={`/skills?el=${symbol}`} className="hero-orb" data-spot={i} style={{ animationDelay: `${i * -1.5}s` }} aria-label={name} title={name}>{symbol}</Link>
           ))}
-        </dl>
+        </div>
       </div>
-      <StackHero />
     </section>
   );
 }

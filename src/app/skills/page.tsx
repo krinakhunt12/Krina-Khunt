@@ -1,3 +1,6 @@
+import PageFacts from '@/components/PageFacts';
+import { ELEMENTS, FAMILIES } from '@/data/elements';
+import { PROJECTS } from '@/constants';
 import JsonLd from '@/components/JsonLd';
 import PeriodicTable from '@/components/PeriodicTable';
 import SectionHead from '@/components/SectionHead';
@@ -8,9 +11,10 @@ export const metadata = pageMeta('Skills: React, Next.js, Node.js and Python', "
 
 export default function Skills() {
   return (
-    <main className="wrap pt-32">
+    <main className="wrap pt-28">
       <JsonLd data={breadcrumbs(['Skills', '/skills'])} />
       <SectionHead page title="Skills" intro="Select an element to see where I've used it." />
+      <PageFacts word="Skills" facts={[['Skills listed', ELEMENTS.length], ['Areas', Object.keys(FAMILIES).length], ['Projects as evidence', PROJECTS.length]]} />
       <PeriodicTable />
       <section className="pt-24">
         <SectionHead title="How I work" />

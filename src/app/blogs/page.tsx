@@ -1,3 +1,4 @@
+import PageFacts from '@/components/PageFacts';
 import BlogList from '@/components/BlogList';
 import JsonLd from '@/components/JsonLd';
 import SectionHead from '@/components/SectionHead';
@@ -9,9 +10,10 @@ export const metadata = pageMeta('Writing on AI, computer vision and the web', '
 
 export default function Blogs() {
   return (
-    <main className="wrap pt-32">
+    <main className="wrap pt-28">
       <JsonLd data={breadcrumbs(['Writing', '/blogs'])} />
       <SectionHead page title="Writing" intro="Notes on computer vision in farming, web systems and AI." />
+      <PageFacts word="Writing" facts={[['Articles', BLOG_POSTS.length], ['With charts', BLOG_POSTS.filter(p => p.content.includes('<!--chart:')).length], ['Feed', 'RSS']]} />
       {/* Article bodies stay on the server */}
       <BlogList all={byNewest(BLOG_POSTS).map(post => ({ ...post, content: undefined }))} />
     </main>

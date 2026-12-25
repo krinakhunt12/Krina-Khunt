@@ -5,12 +5,11 @@ import Link from 'next/link';
 import { useState } from 'react';
 import type { BlogPost } from '@/types';
 
-const CATEGORIES = ['All', 'Agriculture AI', 'AI & ML', 'Web Development'];
-
 export default function BlogList({ all }: { all: (Omit<BlogPost, 'content'> & { content?: undefined })[] }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const q = query.toLowerCase();
+  const categories = ['All', ...new Set(all.map(p => p.category))];
   const posts = all.filter(p =>
     (category === 'All' || p.category === category) &&
     [p.title, p.description, ...p.tags].some(text => text.toLowerCase().includes(q)));
@@ -19,7 +18,7 @@ export default function BlogList({ all }: { all: (Omit<BlogPost, 'content'> & { 
     <>
       <div className="mb-10 flex flex-col gap-4 md:flex-row md:justify-between">
         <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map(c => (
+          {categories.map(c => (
             <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)}
               className={`rounded-full border border-line px-4 py-1.5 text-sm font-semibold ${category === c ? 'bg-accent text-accent-ink' : 'bg-card'}`}>
               {c}
