@@ -1,19 +1,20 @@
 import type { NextConfig } from 'next';
 
 const contactApi = process.env.NEXT_PUBLIC_CONTACT_API ?? process.env.VITE_CONTACT_API ?? 'https://api.web3forms.com/submit';
-const contactKey = process.env.NEXT_PUBLIC_CONTACT_KEY ?? process.env.VITE_CONTACT_KEY ?? '';
+// `||`, so a variable left empty does not hide the next one
+const contactKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || process.env.NEXT_PUBLIC_CONTACT_KEY || process.env.VITE_CONTACT_KEY || '';
 if (!contactKey && process.env.NODE_ENV === 'production') {
-  console.warn('\n⚠ NEXT_PUBLIC_CONTACT_KEY is not set: the contact form will fall back to opening an email.\n');
+  console.warn('\n⚠ NEXT_PUBLIC_WEB3FORMS_KEY is not set: the contact form will fall back to opening an email.\n');
 }
 
 // What a page may load. Inline scripts stay allowed because the pages are static, so they cannot carry a nonce.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self' https://api.github.com ${new URL(contactApi).origin}`,
+  `connect-src 'self' https://cloudflareinsights.com https://api.github.com ${new URL(contactApi).origin}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

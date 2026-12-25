@@ -85,6 +85,17 @@
   .btn-plain { @apply text-ink; border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
   .chip { @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-card px-2 py-1 font-mono text-xs; }
   .field { @apply w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-ink focus:border-accent; }
+  /* Dropdown lists follow the theme. Browsers without base-select still get themed option colours. */
+  .field option { background: var(--card); color: var(--ink); }
+  @supports (appearance: base-select) {
+    select.field, select.field::picker(select) { appearance: base-select; }
+    select.field { min-height: 0; align-items: center; justify-content: space-between; }
+    select.field::picker(select) { @apply rounded-xl border border-line bg-card p-1.5 text-ink; margin-block: .25rem; box-shadow: var(--shadow); }
+    select.field option { @apply rounded-lg px-3 py-2; }
+    select.field option:hover, select.field option:focus-visible { @apply bg-line; outline: none; }
+    select.field option:checked { @apply bg-accent text-accent-ink; }
+    select.field option:disabled { @apply bg-transparent text-muted; }
+  }
 
   /* Element tile: colour comes from the family via --hue */
   .tile {

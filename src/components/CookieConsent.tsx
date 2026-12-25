@@ -57,7 +57,7 @@ export default function CookieConsent() {
   return (
     <div className="cookie" role="dialog" aria-label="Cookie choices">
       <p className="max-w-2xl text-sm text-muted">
-        <b className="text-ink">Cookies:</b> no ads and no tracking. One cookie stores this answer. If you accept, your browser also remembers your theme and colour.
+        <b className="text-ink">Cookies:</b> no ads. Visits are counted by Cloudflare without cookies. One cookie stores this answer. If you accept, your browser also remembers your theme and colour.
       </p>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-primary" onClick={() => answer('all')}>Accept</button>
