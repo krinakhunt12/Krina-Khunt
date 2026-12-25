@@ -8,5 +8,8 @@
   "images": { "binding": "IMAGES" },
   // Must match "name" above, or the deploy fails.
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "krinakhunt" }],
-  "observability": { "enabled": true }
-}
+  "observability": { "enabled": true },
+"vars": {
+    "NEXT_PUBLIC_CONTACT_API": "https://api.web3forms.com/submit",
+    "NEXT_PUBLIC_WEB3FORMS_KEY": "112b1da6-49a6-4044-a28e-3eb7613f57fe"
+  },}
