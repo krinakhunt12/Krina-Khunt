@@ -8,7 +8,7 @@
 | Bing verification `3C46694D576BCEA01C0E544C29580344` | Bing Webmaster Tools | `src/app/layout.tsx` and `public/BingSiteAuth.xml` | No | Added; live after deploying |
 | Bing CNAME `7d755b10e0735e320d1f2061f0ce6721` → `verify.bing.com` | Bing Webmaster Tools | Cloudflare DNS | No | Optional third method, **not added** |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare → Turnstile | Cloudflare build variable | No | **You add** |
-| `TURNSTILE_SECRET_KEY` | Cloudflare → Turnstile | Worker secret | Yes | **You add** |
+| `NEXT_PUBLIC_TURNSTILE_SECRET_KEY` (or `TURNSTILE_SECRET_KEY`) | Cloudflare → Turnstile | Worker secret | Yes | **You add** |
 | `STATS_PASSWORD` | You choose it | Worker secret | Yes | **You add** |
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | web3forms.com | Cloudflare build variable | No | Used by the contact form |
 

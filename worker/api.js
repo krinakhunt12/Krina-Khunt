@@ -56,12 +56,14 @@ export async function track(request, env, ctx) {
 export async function contactCheck(request, env, ctx) {
   const input = await read(request, env, 'contact');
   if (!input) return json({ ok: false }, 403);
-  if (!env.TURNSTILE_SECRET_KEY) return json({ ok: false }, 503);
+  // Either name. It is read here on the server only; never use it in code under src/, which would publish it.
+  const secret = env.TURNSTILE_SECRET_KEY || env.NEXT_PUBLIC_TURNSTILE_SECRET_KEY;
+  if (!secret) return json({ ok: false }, 503);
 
   const token = clean(input.body.token, 2048);
   const result = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
-    body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token, remoteip: input.ip }),
+    body: new URLSearchParams({ secret, response: token, remoteip: input.ip }),
   }).then(r => r.json()).catch(() => ({ success: false }));
 
   if (!result.success) {
