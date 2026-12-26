@@ -41,7 +41,9 @@ export default async function BlogPost({ params }: Props) {
       <JsonLd data={{
         '@context': 'https://schema.org', '@type': 'BlogPosting',
         headline: post.title, description: post.description, image: absolute(post.image), keywords: post.tags.join(', '),
-        datePublished: isoDate(post.date), mainEntityOfPage: `${SITE.url}/blogs/${post.id}`,
+        datePublished: isoDate(post.date), dateModified: isoDate(post.date), inLanguage: 'en-IN', articleSection: post.category,
+        wordCount: post.content.replace(/<!--.*?-->|<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length,
+        publisher: { '@id': `${SITE.url}/#person` }, mainEntityOfPage: `${SITE.url}/blogs/${post.id}`,
         author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: SITE.url },
       }} />
       <article className="mx-auto max-w-3xl">

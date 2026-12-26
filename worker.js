@@ -1,5 +1,9 @@
-// The Worker's entry point: the OpenNext app, plus HTTPS and caching for resized images.
+// The Worker's entry point: the OpenNext app, plus statistics, the form check, redirects and image caching.
 import app from './.open-next/worker.js';
+import { contactCheck, track } from './worker/api.js';
+import { dashboard } from './worker/dashboard.js';
+
+export { SiteStats } from './worker/stats.js';
 
 // A day in the browser, then refreshed quietly. Image names are not hashed, so never "immutable".
 const IMAGE_CACHE = 'public, max-age=86400, stale-while-revalidate=604800';
@@ -8,10 +12,16 @@ const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    if (url.protocol === 'http:' && url.hostname === 'krinakhunt.in') {
+    // One address for search engines: https, without www.
+    if (url.hostname === 'www.krinakhunt.in' || (url.protocol === 'http:' && url.hostname === 'krinakhunt.in')) {
+      url.hostname = 'krinakhunt.in';
       url.protocol = 'https:';
       return Response.redirect(url.href, 301);
     }
+
+    if (url.pathname === '/api/track') return track(request, env, ctx);
+    if (url.pathname === '/api/contact-check') return contactCheck(request, env, ctx);
+    if (url.pathname === '/stats') return dashboard(request, env);
 
     const isImage = url.pathname === '/_next/image' && request.method === 'GET';
     if (!isImage && url.pathname !== '/opengraph-image') return app.fetch(request, env, ctx);

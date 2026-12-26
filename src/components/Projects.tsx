@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { PROJECTS } from '@/constants';
 import { elementForTech } from '@/data/elements';
+import { isRepo, projectPath } from '@/lib/projects';
 import type { Project } from '@/types';
 
 const FILTERS: { id: 'all' | Project['category']; label: string }[] = [
@@ -13,9 +14,6 @@ const FILTERS: { id: 'all' | Project['category']; label: string }[] = [
   { id: 'fullstack', label: 'Full stack' },
   { id: 'ml', label: 'Machine learning' },
 ];
-
-/** A bare profile URL is not a repository, and a repo URL is not a live demo. */
-const isRepo = (url: string) => /github\.com\/[^/]+\/[^/]+/.test(url);
 
 /** One project: the whole screenshot on one side, its details on the other. */
 const Tour = ({ project, index, total }: { project: Project; index: number; total: number }) => {
@@ -33,7 +31,7 @@ const Tour = ({ project, index, total }: { project: Project; index: number; tota
           <span className="font-display text-3xl text-accent">{String(index + 1).padStart(2, '0')}</span>
           <span>/ {String(total).padStart(2, '0')} · {FILTERS.find(f => f.id === project.category)?.label}</span>
         </p>
-        <h3 className="text-3xl md:text-4xl">{project.title}</h3>
+        <h3 className="text-3xl md:text-4xl"><Link href={projectPath(project)} className="hover:text-accent">{project.title}</Link></h3>
         <span className="h-px w-12 bg-accent" />
         <p className="text-muted">{project.description}</p>
         {/* The stack, written like a chemical formula */}
@@ -49,6 +47,7 @@ const Tour = ({ project, index, total }: { project: Project; index: number; tota
         </ul>
         <p className="text-sm text-muted">{project.tech.join(', ')}</p>
         <div className="flex flex-wrap gap-3">
+          <Link href={projectPath(project)} className="btn btn-plain" aria-label={`Details of ${project.title}`}>Details</Link>
           {!isRepo(project.liveUrl) && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Live site ↗</a>}
           {isRepo(project.githubUrl) && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-plain">Source code ↗</a>}
         </div>

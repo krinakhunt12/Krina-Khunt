@@ -4,6 +4,7 @@ import { Toaster } from 'react-hot-toast';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CookieConsent from '@/components/CookieConsent';
+import Analytics from '@/components/Analytics';
 import JsonLd from '@/components/JsonLd';
 import PointerEffects from '@/components/bits/PointerEffects';
 import ScrollEffects from '@/components/bits/ScrollEffects';
@@ -20,9 +21,13 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
-  verification: { google: '64RZr_Gc-F6ya079JFWRzLUUGWlFQNQ4_SC8XG3iVNo' },
+  verification: {
+    google: '64RZr_Gc-F6ya079JFWRzLUUGWlFQNQ4_SC8XG3iVNo',
+    // Bing Webmaster Tools. public/BingSiteAuth.xml carries the same code.
+    other: { 'msvalidate.01': '3C46694D576BCEA01C0E544C29580344' },
+  },
   icons: {
-    icon: [{ url: '/favicon.ico' }, { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' }, { url: '/favicon.png', sizes: '192x192', type: 'image/png' }],
+    icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' }, { url: '/favicon.png', sizes: '192x192', type: 'image/png' }],
     apple: '/apple-touch-icon.png',
   },
   manifest: '/site.webmanifest',
@@ -48,7 +53,7 @@ const identity = {
       knowsAbout: ['React', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB', 'Python', 'Machine Learning', 'Computer Vision'],
       sameAs: [SITE.github, SITE.linkedin],
     },
-    { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { '@id': `${SITE.url}/#person` } },
+    { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, alternateName: 'krinakhunt.in', description: SITE.description, inLanguage: 'en-IN', publisher: { '@id': `${SITE.url}/#person` } },
   ],
 };
 
@@ -68,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div id="main">{children}</div>
         <Footer />
         <CookieConsent />
+        <Analytics />
         <Toaster position="bottom-right" toastOptions={{ style: { background: 'var(--card)', color: 'var(--ink)', border: '1px solid var(--line)' } }} />
       </body>
     </html>

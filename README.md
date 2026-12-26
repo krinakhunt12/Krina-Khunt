@@ -18,3 +18,25 @@ Content lives in `src/constants.ts`; articles are in `src/data/posts.ts` and the
 Copy `.env.example` to `.env.local` for local use. On Cloudflare, add `NEXT_PUBLIC_WEB3FORMS_KEY` as a **build** variable
 (Worker → Settings → Build), because its value is written into the site when it is built.
 Without it the form opens the visitor's email app instead. Get a key at https://web3forms.com.
+
+## Statistics (`/stats`)
+
+Visitors, page views, clicks, referrers, countries, devices and automated visits, stored as daily totals in a
+Durable Object. No cookies; browsers that send Do Not Track or Global Privacy Control are not counted.
+Open `https://krinakhunt.in/stats`, type any user name and the password, which you set once:
+
+```bash
+npx wrangler secret put STATS_PASSWORD
+```
+
+## Turnstile on the contact form
+
+1. Cloudflare dashboard → Turnstile → Add widget, for `krinakhunt.in`, mode "Managed".
+2. Add the **site key** as the build variable `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
+3. Add the **secret key** to the Worker: `npx wrangler secret put TURNSTILE_SECRET_KEY`.
+
+Set both or neither: with only the site key, the form refuses to send. Optionally also set a `WEB3FORMS_KEY` secret
+and remove `NEXT_PUBLIC_WEB3FORMS_KEY`, so the access key is only handed out after the check.
+Web3Forms itself cannot verify Turnstile on the free plan, so someone who already has the key can still post to it directly.
+
+`npm run dev` skips statistics and Turnstile; use `npm run preview` to try them.

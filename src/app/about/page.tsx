@@ -4,8 +4,8 @@ import Timeline from '@/components/Timeline';
 import Experience from '@/components/Experience';
 import JsonLd from '@/components/JsonLd';
 import SectionHead from '@/components/SectionHead';
-import { ABOUT_STORY, VALUES, EDUCATION, CERTIFICATIONS } from '@/constants';
-import { breadcrumbs, pageMeta } from '@/lib/site';
+import { ABOUT_STORY, VALUES, EDUCATION, CERTIFICATIONS, PROFILE_FAQ } from '@/constants';
+import { SITE, breadcrumbs, pageMeta } from '@/lib/site';
 
 export const metadata = pageMeta('About: experience and education', 'Krina Khunt is a full stack developer at Codesmiths Technologies with a B.Tech in Information Technology from Silver Oak University and an interest in computer vision for farming.', '/about');
 
@@ -13,7 +13,10 @@ export default function About() {
   return (
     <main className="wrap pt-28">
       <JsonLd data={breadcrumbs(['About', '/about'])} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE.url}/about`, mainEntity: { '@id': `${SITE.url}/#person` } }} />
       <SectionHead page title="About me" intro="A developer who likes the interface and the model behind it equally." />
+
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: PROFILE_FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
 
       <PageFacts word="About" facts={[['Based in', 'Ahmedabad'], ['Working since', '2025'], ['Certifications', CERTIFICATIONS.length]]} />
 
@@ -57,6 +60,18 @@ export default function About() {
           <ul className="divide-y divide-line">
             {CERTIFICATIONS.map(c => <li key={c} className="py-3">{c}</li>)}
           </ul>
+        </div>
+      </section>
+
+      <section className="max-w-3xl pt-24">
+        <SectionHead title="Quick answers" />
+        <div className="border-t border-line">
+          {PROFILE_FAQ.map(f => (
+            <div key={f.q} className="border-b border-line py-4">
+              <h3 className="text-lg font-semibold">{f.q}</h3>
+              <p className="mt-2 text-muted">{f.a}</p>
+            </div>
+          ))}
         </div>
       </section>
 

@@ -42,7 +42,7 @@ const Footer = () => (
     </div>
 
     {/* The name, edge to edge; letters rise under the pointer */}
-    <p className="footer-name" aria-label="Krina Khunt">
+    <p className="footer-name" role="img" aria-label="Krina Khunt">
       {[...'Krina Khunt'].map((letter, i) => <span key={i} aria-hidden="true">{letter === ' ' ? '\u00a0' : letter}</span>)}
     </p>
 

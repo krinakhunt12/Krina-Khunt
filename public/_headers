@@ -18,3 +18,5 @@
   Cache-Control: public,max-age=86400,stale-while-revalidate=604800
 /*.pdf
   Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+/*.svg
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800

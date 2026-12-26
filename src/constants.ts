@@ -202,4 +202,13 @@ export const FAQ_ITEMS = [
   { q: "Can you work with existing teams?", a: "Absolutely. I'm experienced in integrating with existing dev teams and using collaborative tools." }
 ];
 
+// Direct questions and answers about the person, shown on /about and read by search and answer engines.
+export const PROFILE_FAQ = [
+  { q: 'Who is Krina Khunt?', a: 'Krina Khunt is a full stack developer based in Ahmedabad, Gujarat, India, working at Codesmiths Technologies.' },
+  { q: 'What technologies does Krina Khunt work with?', a: 'React, Next.js, TypeScript, Node.js, MongoDB and Python, with machine learning and computer vision tools such as TensorFlow and OpenCV.' },
+  { q: 'What has Krina Khunt built?', a: 'E-commerce platforms, a clinic website, file conversion tools and machine learning projects, including LeafGuard, which detects plant diseases from leaf images.' },
+  { q: 'What did Krina Khunt study?', a: 'A B.Tech in Information Technology at Silver Oak University (2022 to 2026).' },
+  { q: 'How can I hire or contact Krina Khunt?', a: 'Use the contact form at krinakhunt.in/contact or email krinakhunt12@gmail.com. Krina is open to opportunities.' },
+];
+
 export { BLOG_POSTS } from './data/posts';

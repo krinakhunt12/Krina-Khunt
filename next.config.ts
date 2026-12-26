@@ -10,10 +10,11 @@ if (!contactKey && process.env.NODE_ENV === 'production') {
 // What a page may load. Inline scripts stay allowed because the pages are static, so they cannot carry a nonce.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
+  'frame-src https://challenges.cloudflare.com',
   `connect-src 'self' https://cloudflareinsights.com https://api.github.com ${new URL(contactApi).origin}`,
   "object-src 'none'",
   "base-uri 'self'",
