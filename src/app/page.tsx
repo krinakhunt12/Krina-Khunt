@@ -43,7 +43,7 @@ export default function Home() {
         <RequestJourney />
       </section>
       <section className="wrap py-16">
-        <SectionHead title="Talk to my portfolio" intro="Prefer a keyboard? Ask it for projects, skills or contact details, or change the colours." />
+        <SectionHead title="Talk to my portfolio" intro="Prefer a keyboard? Ask it for projects, skills or contact details." />
         <Terminal />
       </section>
       <section className="wrap py-12" id="skills">

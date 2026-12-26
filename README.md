@@ -19,11 +19,11 @@ Copy `.env.example` to `.env.local` for local use. On Cloudflare, add `NEXT_PUBL
 (Worker → Settings → Build), because its value is written into the site when it is built.
 The form always sends through Web3Forms. Without the variable, the build uses the key in `next.config.ts`. Get a key at https://web3forms.com.
 
-## Statistics (`/stats`)
+## Admin (`/admin`): statistics and site colour
 
 Visitors, page views, clicks, referrers, countries, devices and automated visits, stored as daily totals in a
 Durable Object. No cookies; browsers that send Do Not Track or Global Privacy Control are not counted.
-Open `https://krinakhunt.in/stats`, type any user name and the password, which you set once:
+Open `https://krinakhunt.in/admin`, type any user name and the password, which you set once:
 
 ```bash
 npx wrangler secret put STATS_PASSWORD
@@ -56,6 +56,6 @@ It runs only for visitors who accept cookies. Real user monitoring is a paid Dat
 
 ### API security logs
 
-The Worker reports refused and rate-limited requests, failed Turnstile checks, wrong `/stats` passwords and
+The Worker reports refused and rate-limited requests, failed Turnstile checks, wrong `/admin` passwords and
 errors to Datadog Logs (`service:krinakhunt-api`). Add `DATADOG_API_KEY` as a Worker **secret**, and `DATADOG_SITE`
 too if your account is not on `datadoghq.com`. Without the key they appear only in Cloudflare's logs.

@@ -21,19 +21,17 @@ function save(choice: 'all' | 'essential') {
   try {
     if (choice === 'essential') {
       localStorage.removeItem('theme');
-      localStorage.removeItem('palette');
     } else {
       // Keep what is on screen now, including anything picked before answering.
-      const { theme, palette } = document.documentElement.dataset;
+      const { theme } = document.documentElement.dataset;
       if (theme) localStorage.setItem('theme', theme);
-      if (palette) localStorage.setItem('palette', palette);
     }
   } catch { /* storage blocked */ }
   window.dispatchEvent(new Event(NAME));
 }
 
-/** Theme and colour are only remembered when the visitor has not said "essential only". */
-export function remember(key: 'theme' | 'palette', value: string) {
+/** Light or dark is only remembered when the visitor has not said "essential only". */
+export function remember(key: 'theme', value: string) {
   if (read() === 'essential') return;
   try { localStorage.setItem(key, value); } catch { /* storage blocked */ }
 }
@@ -60,7 +58,7 @@ export default function CookieConsent() {
   return (
     <div className="cookie" role="dialog" aria-label="Cookie choices">
       <p className="max-w-2xl text-sm text-muted">
-        <b className="text-ink">Cookies:</b> no ads. Visits and clicks are counted without cookies.{process.env.NEXT_PUBLIC_DATADOG_CLIENT_TOKEN ? ' If you accept, Datadog also records errors and page speed using a cookie.' : ''} One cookie stores this answer. If you accept, your browser also remembers your theme and colour.
+        <b className="text-ink">Cookies:</b> no ads. Visits and clicks are counted without cookies.{process.env.NEXT_PUBLIC_DATADOG_CLIENT_TOKEN ? ' If you accept, Datadog also records errors and page speed using a cookie.' : ''} One cookie stores this answer. If you accept, your browser also remembers your light or dark choice.
       </p>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-primary" onClick={() => answer('all')}>Accept</button>

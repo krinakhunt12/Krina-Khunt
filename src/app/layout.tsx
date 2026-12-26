@@ -40,7 +40,7 @@ export const viewport: Viewport = {
 };
 
 // Runs before paint so the saved theme never flashes.
-const themeScript = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light')t='dark';var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;try{var p=localStorage.getItem('palette');if(p)r.dataset.palette=p}catch(e){}})()`;
+const themeScript = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light')t='dark';var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t})()`;
 
 const identity = {
   '@context': 'https://schema.org',

@@ -1,0 +1,10 @@
+[
+  { "id": "mint", "name": "Ice Mint", "bg": "#090b0b", "card": "#141918", "accent": "#99e2d0", "muted": "#9ca3af", "text": "#f4f8f7", "line": "#26302e" },
+  { "id": "moderno", "name": "Moderno Tan", "bg": "#0e0e0e", "card": "#171717", "accent": "#c99b63", "muted": "#a3a3a3", "text": "#f5f5f5", "line": "#2a2a2a" },
+  { "id": "rose", "name": "Dusty Rose", "bg": "#0d0b0c", "card": "#1c171a", "accent": "#d8a0ad", "muted": "#a8a0a5", "text": "#faf5f7", "line": "#33292e" },
+  { "id": "lime", "name": "Acid Lime", "bg": "#0a0a0a", "card": "#161616", "accent": "#d4f478", "muted": "#a3a3a3", "text": "#f5f5f5", "line": "#2a2a2a" },
+  { "id": "lavender", "name": "Muted Lavender", "bg": "#0c0c0e", "card": "#18181c", "accent": "#b8a1e3", "muted": "#a1a1aa", "text": "#f5f3ff", "line": "#2c2c33" },
+  { "id": "orange", "name": "Burnt Orange", "bg": "#0a0a0a", "card": "#171717", "accent": "#e89560", "muted": "#a3a3a3", "text": "#faf9f6", "line": "#2a2a2a" },
+  { "id": "sage", "name": "Sage Green", "bg": "#0b0d0c", "card": "#171b18", "accent": "#a3c9a8", "muted": "#9ca3af", "text": "#f4f5f0", "line": "#29302b" },
+  { "id": "butter", "name": "Butter Yellow", "bg": "#0a0a0a", "card": "#171717", "accent": "#f5df8e", "muted": "#a3a3a3", "text": "#fafafa", "line": "#2a2a2a" }
+]

@@ -12,7 +12,8 @@ export class SiteStats extends DurableObject {
     this.sql = ctx.storage.sql;
     this.sql.exec(`CREATE TABLE IF NOT EXISTS stats (day TEXT, kind TEXT, name TEXT, n INTEGER, PRIMARY KEY (day, kind, name));
       CREATE TABLE IF NOT EXISTS seen (day TEXT, id TEXT, PRIMARY KEY (day, id));
-      CREATE TABLE IF NOT EXISTS salt (day TEXT PRIMARY KEY, value TEXT);`);
+      CREATE TABLE IF NOT EXISTS salt (day TEXT PRIMARY KEY, value TEXT);
+      CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT);`);
   }
 
   add(day, kind, name) {
@@ -43,6 +44,14 @@ export class SiteStats extends DurableObject {
     this.add(day, 'visitor', '');
     this.add(day, 'country', visitor.country);
     this.add(day, 'device', visitor.device);
+  }
+
+  getPalette() {
+    return this.sql.exec("SELECT value FROM settings WHERE name = 'palette'").toArray()[0]?.value ?? null;
+  }
+
+  setPalette(id) {
+    this.sql.exec("INSERT INTO settings VALUES ('palette', ?) ON CONFLICT (name) DO UPDATE SET value = excluded.value", id);
   }
 
   report(days) {

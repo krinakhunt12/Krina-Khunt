@@ -1,7 +1,8 @@
 // The Worker's entry point: the OpenNext app, plus statistics, the form check, redirects and image caching.
 import app from './.open-next/worker.js';
 import { contactCheck, track } from './worker/api.js';
-import { dashboard } from './worker/dashboard.js';
+import { admin } from './worker/dashboard.js';
+import { isThemed, themedAsset, themedPage } from './worker/theme.js';
 
 export { SiteStats } from './worker/stats.js';
 
@@ -21,10 +22,12 @@ const worker = {
 
     if (url.pathname === '/api/track') return track(request, env, ctx);
     if (url.pathname === '/api/contact-check') return contactCheck(request, env, ctx);
-    if (url.pathname === '/stats') return dashboard(request, env, ctx);
+    if (url.pathname === '/stats') return Response.redirect(`${url.origin}/admin${url.search}`, 302);
+    if (url.pathname === '/admin' || url.pathname === '/admin/theme') return admin(request, env, ctx);
+    if (isThemed(url.pathname)) return themedAsset(request, env);
 
     const isImage = url.pathname === '/_next/image' && request.method === 'GET';
-    if (!isImage && url.pathname !== '/opengraph-image') return app.fetch(request, env, ctx);
+    if (!isImage && url.pathname !== '/opengraph-image') return themedPage(await app.fetch(request, env, ctx), env);
 
     // Resizing costs time, so keep each result at the edge: one copy per format the browser accepts.
     let key;

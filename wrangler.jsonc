@@ -4,7 +4,14 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-17",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // These go through the Worker, which answers with the version matching the chosen colour.
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": ["/favicon.ico", "/favicon.svg", "/favicon.png", "/favicon-16x16.png", "/favicon-32x32.png", "/apple-touch-icon.png", "/icon-192.png", "/icon-maskable.png", "/site.webmanifest"]
+  },
   "images": { "binding": "IMAGES" },
   // Must match "name" above, or the deploy fails.
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "krinakhunt" }],

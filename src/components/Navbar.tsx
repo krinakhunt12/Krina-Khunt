@@ -6,7 +6,6 @@ import { useState } from 'react';
 import { FiGithub, FiLinkedin, FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
 import { SITE } from '@/lib/site';
 import { remember } from './CookieConsent';
-import PalettePicker from './PalettePicker';
 
 const LINKS = [
   { to: '/about', label: 'About' },
@@ -49,7 +48,6 @@ const Navbar = () => {
           {SOCIAL.map(({ href, label, Icon }) => (
             <a key={label} href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className="hidden p-2 text-muted hover:text-ink sm:block"><Icon size={17} /></a>
           ))}
-          <PalettePicker />
           <button type="button" onClick={toggleTheme} className="p-2" aria-label="Switch colour theme">
             <FiMoon className="hidden in-data-[theme=light]:block" />
             <FiSun className="in-data-[theme=light]:hidden" />

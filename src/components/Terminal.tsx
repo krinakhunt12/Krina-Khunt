@@ -5,10 +5,8 @@ import { useRef, useState } from 'react';
 import { EXPERIENCE, PROJECTS } from '@/constants';
 import { ELEMENTS, FAMILIES } from '@/data/elements';
 import { SITE } from '@/lib/site';
-import { remember } from './CookieConsent';
 
 const COMMANDS = ['help', 'about', 'projects', 'skills', 'experience', 'contact'];
-const THEMES = ['mint', 'moderno', 'rose', 'lime', 'lavender', 'orange', 'sage', 'butter'];
 
 /** A small shell over the portfolio's own data. */
 export default function Terminal() {
@@ -19,7 +17,7 @@ export default function Terminal() {
 
   const answer = (command: string, arg: string): string[] => {
     switch (command) {
-      case 'help': return [`Commands: ${COMMANDS.join(', ')}`, `open <number>  visit a project`, `theme <name>   ${THEMES.join(', ')}`, 'clear'];
+      case 'help': return [`Commands: ${COMMANDS.join(', ')}`, `open <number>  visit a project`, 'clear'];
       case 'about': return ['Krina Khunt. Full stack developer in Ahmedabad.', 'React, Next.js and Node.js, with machine learning where it helps.'];
       case 'projects': return PROJECTS.map((p, i) => `${String(i + 1).padStart(2, ' ')}. ${p.title}`);
       case 'skills': return Object.entries(FAMILIES).map(([id, f]) => `${f.name}: ${ELEMENTS.filter(e => e.family === id).map(e => e.name).join(', ')}`);
@@ -31,11 +29,6 @@ export default function Terminal() {
         window.open(project.liveUrl, '_blank', 'noopener');
         return [`Opening ${project.title}…`];
       }
-      case 'theme':
-        if (!THEMES.includes(arg)) return [`Themes: ${THEMES.join(', ')}`];
-        document.documentElement.dataset.palette = arg;
-        remember('palette', arg);
-        return [`Theme set to ${arg}.`];
       case 'hire': router.push('/contact'); return ['Great choice. Taking you to the form…'];
       default: return [`"${command}" isn't a command. Try "help".`];
     }

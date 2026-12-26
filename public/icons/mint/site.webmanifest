@@ -1,0 +1,25 @@
+{
+  "name": "Krina Khunt | Full Stack Developer",
+  "short_name": "Krina Khunt",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#090b0b",
+  "background_color": "#090b0b",
+  "display": "standalone"
+}

@@ -25,8 +25,9 @@ const Contact = () => {
       toast('Finish the security check, then send again');
       return;
     }
-    data.append('subject', `New inquiry: ${data.get('inquiry_type')}`);
-    data.append('from_name', String(data.get('name')));
+    // Web3Forms lays the email out itself; the subject and sender name are what can be set.
+    data.append('subject', `${data.get('Topic')} from ${data.get('name')} · krinakhunt.in`);
+    data.append('from_name', `${data.get('name')} via krinakhunt.in`);
     setSending(true);
     try {
       let key = process.env.NEXT_PUBLIC_CONTACT_KEY;
@@ -69,7 +70,7 @@ const Contact = () => {
           <label className="block text-sm font-semibold">Email<input className="field mt-1 font-normal" type="email" name="email" autoComplete="email" maxLength={200} required /></label>
         </div>
         <label className="block text-sm font-semibold">What is it about?
-          <select className="field mt-1 font-normal" name="inquiry_type" required defaultValue="">
+          <select className="field mt-1 font-normal" name="Topic" required defaultValue="">
             <option value="" disabled>Choose one</option>
             {INQUIRIES.map(o => <option key={o}>{o}</option>)}
           </select>

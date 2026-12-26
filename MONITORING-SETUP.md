@@ -53,14 +53,14 @@ Do this one first: it is the security part.
    - `DATADOG_SITE`
 4. In Datadog open **Logs** and search `service:krinakhunt-api`.
 
-**Test it:** open `https://krinakhunt.in/stats` and type a wrong password. Within a few minutes you should
-see `Statistics login failed`.
+**Test it:** open `https://krinakhunt.in/admin` and type a wrong password. Within a few minutes you should
+see `Admin login failed`.
 
 ### What is logged
 
 | Message | Meaning |
 |---|---|
-| `Statistics login failed` / `rate limited` | Someone is guessing the `/stats` password |
+| `Admin login failed` / `rate limited` | Someone is guessing the `/admin` password |
 | `Turnstile failed: …` | A contact form request did not pass the bot check |
 | `Contact check refused: …` / `Tracking refused: …` | Foreign origin, wrong method, too large or too many requests |
 | `Turnstile secret is not set` | Setup is incomplete |
@@ -70,7 +70,7 @@ IP addresses, message text, tokens and passwords are not sent.
 
 ### Suggested alert
 
-**Monitors → New Monitor → Logs**, query `service:krinakhunt-api "Statistics login failed"`,
+**Monitors → New Monitor → Logs**, query `service:krinakhunt-api "Admin login failed"`,
 alert when there are more than 10 in 5 minutes, and notify your email.
 
 ---

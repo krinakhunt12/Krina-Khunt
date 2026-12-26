@@ -258,11 +258,6 @@
 
 /* ─── Theme picker ─── */
 @layer components {
-  .palette-menu { @apply absolute top-full right-0 mt-2 w-52 rounded-2xl border border-line bg-card p-2; box-shadow: var(--shadow); }
-  .palette-option { @apply flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm; }
-  .palette-option:hover { @apply bg-line; }
-  .palette-option[aria-pressed="true"] { @apply bg-line font-semibold; }
-  .swatch { @apply h-4 w-4 shrink-0 rounded-full border border-line; }
 }
 
 /* ─── Moderno style: two-tier header, split hero, cookie notice ─── */
