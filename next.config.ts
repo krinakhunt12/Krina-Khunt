@@ -1,11 +1,9 @@
 import type { NextConfig } from 'next';
 
 const contactApi = process.env.NEXT_PUBLIC_CONTACT_API ?? process.env.VITE_CONTACT_API ?? 'https://api.web3forms.com/submit';
+// Web3Forms access keys are public (every visitor's browser receives it), so one is kept here for builds with no variable set.
 // `||`, so a variable left empty does not hide the next one
-const contactKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || process.env.NEXT_PUBLIC_CONTACT_KEY || process.env.VITE_CONTACT_KEY || '';
-if (!contactKey && process.env.NODE_ENV === 'production') {
-  console.warn('\n⚠ NEXT_PUBLIC_WEB3FORMS_KEY is not set: the contact form will fall back to opening an email.\n');
-}
+const contactKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || process.env.NEXT_PUBLIC_CONTACT_KEY || process.env.VITE_CONTACT_KEY || '112b1da6-49a6-4044-a28e-3eb7613f57fe';
 
 // What a page may load. Inline scripts stay allowed because the pages are static, so they cannot carry a nonce.
 const csp = [
