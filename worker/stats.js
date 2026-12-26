@@ -81,6 +81,8 @@ export class SiteStats extends DurableObject {
     const since = today(days - 1);
     const top = kind => this.sql.exec('SELECT name, SUM(n) AS n FROM stats WHERE kind = ? AND day >= ? GROUP BY name ORDER BY n DESC, name LIMIT 25', kind, since).toArray();
     return {
+      // Totals for the same length of time just before, to show whether things went up or down.
+      before: this.sql.exec('SELECT kind, SUM(n) AS n FROM stats WHERE day >= ? AND day < ? GROUP BY kind', today(days * 2 - 1), since).toArray(),
       daily: this.sql.exec('SELECT day, kind, SUM(n) AS n FROM stats WHERE day >= ? GROUP BY day, kind', since).toArray(),
       pages: top('view'),
       clicks: top('click'),
