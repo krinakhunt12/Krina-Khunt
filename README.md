@@ -23,11 +23,14 @@ The form always sends through Web3Forms. Without the variable, the build uses th
 
 Visitors, page views, clicks, referrers, countries, devices and automated visits, stored as daily totals in a
 Durable Object. No cookies; browsers that send Do Not Track or Global Privacy Control are not counted.
-Open `https://krinakhunt.in/admin`, type any user name and the password, which you set once:
+Set both secrets once, then open `https://krinakhunt.in/admin` and sign in:
 
 ```bash
-npx wrangler secret put STATS_PASSWORD
+npx wrangler secret put ADMIN_EMAIL
+npx wrangler secret put ADMIN_PASSWORD
 ```
+
+A sign-in lasts 8 hours. Five wrong passwords lock that address out for 15 minutes.
 
 ## Turnstile on the contact form
 

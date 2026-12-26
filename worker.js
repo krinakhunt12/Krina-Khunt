@@ -23,7 +23,7 @@ const worker = {
     if (url.pathname === '/api/track') return track(request, env, ctx);
     if (url.pathname === '/api/contact-check') return contactCheck(request, env, ctx);
     if (url.pathname === '/stats') return Response.redirect(`${url.origin}/admin${url.search}`, 302);
-    if (url.pathname === '/admin' || url.pathname === '/admin/theme') return admin(request, env, ctx);
+    if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return admin(request, env, ctx);
     if (isThemed(url.pathname)) return themedAsset(request, env);
 
     const isImage = url.pathname === '/_next/image' && request.method === 'GET';

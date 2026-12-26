@@ -13,7 +13,8 @@ export class SiteStats extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS stats (day TEXT, kind TEXT, name TEXT, n INTEGER, PRIMARY KEY (day, kind, name));
       CREATE TABLE IF NOT EXISTS seen (day TEXT, id TEXT, PRIMARY KEY (day, id));
       CREATE TABLE IF NOT EXISTS salt (day TEXT PRIMARY KEY, value TEXT);
-      CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT);`);
+      CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT);
+      CREATE TABLE IF NOT EXISTS logins (who TEXT, at INTEGER);`);
   }
 
   add(day, kind, name) {
@@ -52,6 +53,28 @@ export class SiteStats extends DurableObject {
 
   setPalette(id) {
     this.sql.exec("INSERT INTO settings VALUES ('palette', ?) ON CONFLICT (name) DO UPDATE SET value = excluded.value", id);
+  }
+
+  // Five wrong passwords from one address lock it out for fifteen minutes.
+  lockedOut(who) {
+    this.sql.exec('DELETE FROM logins WHERE at < ?', Date.now() - 15 * 60_000);
+    return this.sql.exec('SELECT COUNT(*) AS n FROM logins WHERE who = ?', who).one().n >= 5;
+  }
+
+  failedLogin(who) {
+    this.sql.exec('INSERT INTO logins VALUES (?, ?)', who, Date.now());
+  }
+
+  clearLogins(who) {
+    this.sql.exec('DELETE FROM logins WHERE who = ?', who);
+  }
+
+  sessionNumber() {
+    return Number(this.sql.exec("SELECT value FROM settings WHERE name = 'session'").toArray()[0]?.value ?? 0);
+  }
+
+  endSessions() {
+    this.sql.exec("INSERT INTO settings VALUES ('session', ?) ON CONFLICT (name) DO UPDATE SET value = excluded.value", String(this.sessionNumber() + 1));
   }
 
   report(days) {
