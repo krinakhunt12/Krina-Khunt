@@ -377,3 +377,17 @@ main, footer { overflow-x: clip; }
 html { scrollbar-color: var(--accent) var(--paper); }
 * { scrollbar-width: thin; }
 html { scrollbar-width: auto; }
+
+/* ─── Contact: direct links as elements, topics as tiles ─── */
+@layer components {
+  .contact-element { @apply flex items-center gap-4 rounded-xl border border-line bg-card p-4 transition-colors hover:border-accent; }
+  .contact-element b { @apply grid h-14 w-14 shrink-0 place-items-center rounded-lg border border-accent text-2xl text-accent transition-colors; }
+  .contact-element:hover b { @apply bg-accent text-accent-ink; }
+  .reaction { @apply flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-6 py-4 text-sm md:px-8; }
+  .reaction span { @apply rounded-full border border-dashed border-line px-3 py-1 text-muted transition-colors; }
+  .reaction span[data-on="true"] { @apply border-solid border-accent text-accent; }
+  .reaction i { @apply text-muted not-italic; }
+  .topic { @apply flex cursor-pointer flex-col rounded-lg border border-line p-3 transition-colors hover:border-accent has-checked:border-accent has-checked:bg-accent has-checked:text-accent-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent; }
+  .topic b { @apply text-3xl leading-tight; }
+  .topic small { @apply text-xs opacity-70; }
+}
