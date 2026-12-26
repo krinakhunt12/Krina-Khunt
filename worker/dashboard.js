@@ -2,6 +2,7 @@
 import { account, checkLogin, endSession, signedIn, startSession, visitorKey } from './auth.js';
 import { log } from './log.js';
 import { stats } from './stats.js';
+import { checks } from './checks.js';
 import { currentTheme, forgetTheme, paletteById } from './theme.js';
 import { RANGES, loginPage, panel } from './views.js';
 
@@ -58,12 +59,6 @@ function csv(report, days) {
   });
 }
 
-/** Whether each optional secret is present. Only that, never the value. */
-const checks = env => [
-  ['Contact form bot check', Boolean(env.TURNSTILE_SECRET_KEY || env.NEXT_PUBLIC_TURNSTILE_SECRET_KEY), 'TURNSTILE_SECRET_KEY, with NEXT_PUBLIC_TURNSTILE_SITE_KEY as a build variable'],
-  ['Security logs in Datadog', Boolean(env.DATADOG_API_KEY), 'DATADOG_API_KEY and DATADOG_SITE'],
-];
-
 export async function admin(request, env, ctx) {
   if (!account(env)) return new Response('Set the ADMIN_EMAIL and ADMIN_PASSWORD secrets to turn this page on.', { status: 503, headers: { ...HEADERS, 'Content-Type': 'text/plain' } });
 
@@ -98,5 +93,5 @@ export async function admin(request, env, ctx) {
   const theme = await currentTheme(env);
   if (!(await signedIn(request, env))) return new Response(loginPage(theme), { headers: HEADERS });
 
-  return new Response(panel({ theme, email: account(env).email, days, report: await stats(env).report(days), checks: checks(env) }), { headers: HEADERS });
+  return new Response(panel({ theme, email: account(env).email, days, report: await stats(env).report(days), checks: await checks(env) }), { headers: HEADERS });
 }

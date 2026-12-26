@@ -70,8 +70,8 @@ td,th{padding:.3rem .4rem;text-align:left;font-weight:400}th{color:var(--muted);
 .themes{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));margin-top:1rem}
 .themes button{display:grid;justify-items:center;gap:.4rem;padding:1rem;border-width:2px}
 .themes i{width:100%;height:6px;border-radius:3px}
-.checks{list-style:none;margin:.75rem 0 0;padding:0}
-.checks li{display:flex;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;padding:.6rem 0;border-top:1px solid var(--line)}
+.checks{list-style:none;margin:.75rem 0 0;padding:.1rem 1.1rem}
+.checks li+li{border-top:1px solid var(--line)}.checks li{display:flex;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;padding:.7rem 0}
 .checks .on{color:var(--accent)}.checks .off{color:#f5c26b}
 
 @media(max-width:52rem){.shell{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;gap:.75rem}aside nav{grid-auto-flow:column;overflow-x:auto}aside nav span{display:none}.account{margin-top:0}main{padding:1rem}}
@@ -94,24 +94,33 @@ function tile(symbol, name, now, before, days) {
   return `<div class="tile"><div class="symbol"><b>${symbol}</b><span>${name}</span></div><strong>${number(now)}</strong><small>${note}</small></div>`;
 }
 
-/** Page views per day. Hovering a column shows its figures; the table below carries the same ones. */
-function chart(days, dates, views, visitors) {
-  if (days === 1) return '';
-  const peak = Math.max(1, ...views);
-  const step = 1000 / dates.length;
-  const thick = Math.min(56, step * 0.75);
-  const columns = dates.map((date, i) => {
-    const height = views[i] ? Math.max(3, (views[i] / peak) * 170) : 0;
-    const x = i * step + (step - thick) / 2;
-    const width = thick;
+/** One series as columns. Hovering a column shows its figure; the table below carries the same ones. */
+function chart(title, note, labels, values, unit) {
+  const peak = Math.max(1, ...values);
+  const step = 1000 / labels.length;
+  const width = Math.min(56, step * 0.75);
+  const columns = labels.map((label, i) => {
+    const height = values[i] ? Math.max(3, (values[i] / peak) * 170) : 0;
+    const x = i * step + (step - width) / 2;
     const r = Math.min(4, width / 2, height);
     const bar = height ? `<path d="M${x} 176V${176 - height + r}q0 ${-r} ${r} ${-r}h${width - 2 * r}q${r} 0 ${r} ${r}V176Z" fill="var(--accent)"/>` : '';
-    return `<g><title>${date}: ${views[i]} views, ${visitors[i]} visitors</title><rect class="hit" x="${i * step}" y="0" width="${step}" height="176"/>${bar}</g>`;
+    return `<g><title>${label}: ${values[i]} ${unit}</title><rect class="hit" x="${i * step}" y="0" width="${step}" height="176"/>${bar}</g>`;
   }).join('');
-  return `<div class="panel"><h3>Page views per day</h3><p class="muted">Busiest day: ${number(Math.max(...views))} views</p>
-<svg class="chart" viewBox="0 0 1000 176" preserveAspectRatio="none" role="img" aria-label="Page views per day">${columns}</svg>
-<div class="axis"><span>${dates[0]}</span><span>${dates.at(-1)}</span></div>
-<details><summary>Show as a table</summary><table><tr><th>Day</th><th>Views</th><th>Visitors</th></tr>${dates.map((d, i) => `<tr><td>${d}</td><td>${views[i]}</td><td>${visitors[i]}</td></tr>`).reverse().join('')}</table></details></div>`;
+  return `<div class="panel"><h3>${title}</h3><p class="muted">${note}</p>
+<svg class="chart" viewBox="0 0 1000 176" preserveAspectRatio="none" role="img" aria-label="${title}">${columns}</svg>
+<div class="axis"><span>${labels[0]}</span><span>${labels.at(-1)}</span></div>
+<details><summary>Show as a table</summary><table>${labels.map((label, i) => `<tr><td>${label}</td><td>${values[i]}</td></tr>`).join('')}</table></details></div>`;
+}
+
+function graphs(days, dates, sum, hours) {
+  const hourLabels = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}:00`);
+  const byHour = hourLabels.map(label => hours.find(h => h.name === label.slice(0, 2))?.n ?? 0);
+  const perDay = days === 1 ? '' : [['Page views per day', 'view', 'views'], ['Visitors per day', 'visitor', 'visitors'], ['Clicks per day', 'click', 'clicks']].map(([title, kind, unit]) => {
+    const values = dates.map(date => sum(kind, date));
+    return chart(title, `Busiest day: ${number(Math.max(...values))} ${unit}`, dates, values, unit);
+  }).join('');
+  const busiest = byHour.indexOf(Math.max(...byHour));
+  return `<div class="grid">${perDay}${chart('Time of day', Math.max(...byHour) ? `Most visits around ${hourLabels[busiest]}, India time` : 'No visits counted yet', hourLabels, byHour, 'views')}</div>`;
 }
 
 function list(title, rows, empty = 'Nothing yet.', label = name => name) {
@@ -143,7 +152,7 @@ export function panel({ theme, email, days, report, checks }) {
 <div class="top"><div><h2>Overview</h2><p class="muted">${days === 1 ? dates[0] : `${dates[0]} to ${dates.at(-1)}`}, India time</p></div>
 <nav class="ranges" aria-label="Period">${RANGES.map(r => `<a href="/admin?days=${r}"${r === days ? ' aria-current="page"' : ''}>${rangeName(r)}</a>`).join('')}</nav></div>
 <div class="tiles">${[['Vi', 'Visitors', 'visitor'], ['Pv', 'Page views', 'view'], ['Cl', 'Clicks', 'click'], ['Bt', 'Bots', 'bot']].map(([symbol, name, kind]) => tile(symbol, name, sum(kind), before(kind), days)).join('')}</div>
-${chart(days, dates, dates.map(d => sum('view', d)), dates.map(d => sum('visitor', d)))}
+${graphs(days, dates, sum, report.hours)}
 </section>
 <section id="audience" class="part"><h2>Audience</h2><p class="muted">Who came, and from where.</p>
 <div class="grid">${list('Came from', report.referrers, 'No visits from other sites yet.')}${list('Countries', report.countries, 'Nothing yet.', country)}${list('Devices', report.devices)}${list('Bots', report.bots)}</div></section>
@@ -151,6 +160,6 @@ ${chart(days, dates, dates.map(d => sum('view', d)), dates.map(d => sum('visitor
 <div class="grid">${list('Top pages', report.pages)}${list('Most clicked', report.clicks)}${list('Contact form', report.events)}</div></section>
 <section id="colour" class="part"><h2>Site colour</h2><p class="muted">Every visitor sees the one you choose, with matching icons. It can take half a minute.</p>${themes(theme)}</section>
 <section id="setup" class="part"><h2>Setup</h2><p class="muted">Secrets are added in Cloudflare. Their values are never shown here.</p>
-<ul class="panel checks">${checks.map(([name, on, help]) => `<li><span>${name}<br><small class="muted">${help}</small></span><span class="${on ? 'on' : 'off'}">${on ? '● Added' : '○ Not added'}</span></li>`).join('')}</ul></section>
+<ul class="panel checks">${checks.map(c => `<li><span>${c.name}<br><small class="muted">${c.help}</small></span><span class="${c.ok ? 'on' : 'off'}">${c.ok ? '●' : '○'} ${c.status}</span></li>`).join('')}</ul></section>
 </main></div>`);
 }

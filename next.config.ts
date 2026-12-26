@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import turnstile from './src/data/turnstile.json';
 
 const contactApi = process.env.NEXT_PUBLIC_CONTACT_API ?? process.env.VITE_CONTACT_API ?? 'https://api.web3forms.com/submit';
 // Web3Forms access keys are public (every visitor's browser receives it), so one is kept here for builds with no variable set.
@@ -51,6 +52,8 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_CONTACT_API: contactApi,
     NEXT_PUBLIC_CONTACT_KEY: contactKey,
+    // A site key is public. It lives in a file so the admin panel can tell whether one is set.
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || turnstile.siteKey,
   },
 };
 

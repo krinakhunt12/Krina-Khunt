@@ -38,6 +38,7 @@ export class SiteStats extends DurableObject {
     if (kind !== 'view') return this.add(day, kind, name);
 
     this.add(day, 'view', name);
+    this.add(day, 'hour', new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(11, 13));
     const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${this.salt(day)}|${visitor.key}`));
     const id = btoa(String.fromCharCode(...new Uint8Array(bytes)));
     if (visitor.referrer) this.add(day, 'referrer', visitor.referrer);
@@ -90,6 +91,7 @@ export class SiteStats extends DurableObject {
       referrers: top('referrer'),
       countries: top('country'),
       devices: top('device'),
+      hours: this.sql.exec("SELECT name, SUM(n) AS n FROM stats WHERE kind = 'hour' AND day >= ? GROUP BY name", since).toArray(),
       bots: top('bot'),
     };
   }
