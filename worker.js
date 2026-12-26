@@ -21,7 +21,7 @@ const worker = {
 
     if (url.pathname === '/api/track') return track(request, env, ctx);
     if (url.pathname === '/api/contact-check') return contactCheck(request, env, ctx);
-    if (url.pathname === '/stats') return dashboard(request, env);
+    if (url.pathname === '/stats') return dashboard(request, env, ctx);
 
     const isImage = url.pathname === '/_next/image' && request.method === 'GET';
     if (!isImage && url.pathname !== '/opengraph-image') return app.fetch(request, env, ctx);

@@ -5,6 +5,11 @@ const contactApi = process.env.NEXT_PUBLIC_CONTACT_API ?? process.env.VITE_CONTA
 // `||`, so a variable left empty does not hide the next one
 const contactKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || process.env.NEXT_PUBLIC_CONTACT_KEY || process.env.VITE_CONTACT_KEY || '112b1da6-49a6-4044-a28e-3eb7613f57fe';
 
+// Datadog receives browser data at browser-intake-<site>, with every dot but the last written as a dash.
+const ddSite = (process.env.NEXT_PUBLIC_DATADOG_SITE || 'datadoghq.com').split('.');
+const ddSuffix = ddSite.pop();
+const datadogIntake = process.env.NEXT_PUBLIC_DATADOG_CLIENT_TOKEN ? ` https://browser-intake-${ddSite.join('-')}.${ddSuffix}` : '';
+
 // What a page may load. Inline scripts stay allowed because the pages are static, so they cannot carry a nonce.
 const csp = [
   "default-src 'self'",
@@ -13,7 +18,7 @@ const csp = [
   "img-src 'self' data: blob:",
   "font-src 'self'",
   'frame-src https://challenges.cloudflare.com',
-  `connect-src 'self' https://cloudflareinsights.com https://api.github.com ${new URL(contactApi).origin}`,
+  `connect-src 'self' https://cloudflareinsights.com https://api.github.com ${new URL(contactApi).origin}${datadogIntake}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

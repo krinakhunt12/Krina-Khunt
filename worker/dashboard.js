@@ -1,4 +1,5 @@
 // The private /stats page. Plain HTML with no scripts, behind a password.
+import { log } from './log.js';
 import { stats, today } from './stats.js';
 
 const RANGES = [1, 7, 30, 90];
@@ -13,6 +14,7 @@ const HEADERS = {
   'X-Robots-Tag': 'noindex, nofollow',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
+  'Strict-Transport-Security': 'max-age=63072000',
 };
 
 const digest = text => crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -68,13 +70,18 @@ ${table('Automated visitors', report.bots)}
 </div></body></html>`;
 }
 
-export async function dashboard(request, env) {
+export async function dashboard(request, env, ctx) {
   if (!env.STATS_PASSWORD) return new Response('Set the STATS_PASSWORD secret to turn this page on.', { status: 503, headers: { ...HEADERS, 'Content-Type': 'text/plain' } });
 
   const ip = request.headers.get('CF-Connecting-IP') ?? '';
-  if (env.LOGIN_LIMITER && !(await env.LOGIN_LIMITER.limit({ key: ip })).success) return new Response('Too many attempts. Wait a minute.', { status: 429 });
+  if (env.LOGIN_LIMITER && !(await env.LOGIN_LIMITER.limit({ key: ip })).success) {
+    log(request, env, ctx, 'Statistics login rate limited', 429);
+    return new Response('Too many attempts. Wait a minute.', { status: 429 });
+  }
 
   if (!(await allowed(request, env.STATS_PASSWORD))) {
+    // A browser's first visit carries no password; only a wrong one is worth recording.
+    if (request.headers.has('Authorization')) log(request, env, ctx, 'Statistics login failed', 401);
     return new Response('Password needed.', { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Site statistics", charset="UTF-8"', 'Cache-Control': 'no-store' } });
   }
 

@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CookieConsent from '@/components/CookieConsent';
 import Analytics from '@/components/Analytics';
+import Datadog from '@/components/Datadog';
 import JsonLd from '@/components/JsonLd';
 import PointerEffects from '@/components/bits/PointerEffects';
 import ScrollEffects from '@/components/bits/ScrollEffects';
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <CookieConsent />
         <Analytics />
+        <Datadog />
         <Toaster position="bottom-right" toastOptions={{ style: { background: 'var(--card)', color: 'var(--ink)', border: '1px solid var(--line)' } }} />
       </body>
     </html>

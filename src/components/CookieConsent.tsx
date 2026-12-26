@@ -12,6 +12,9 @@ const subscribe = (change: () => void) => {
   return () => window.removeEventListener(NAME, change);
 };
 
+/** For components that may only run after "Accept". */
+export { read as consent, subscribe as onConsent };
+
 function save(choice: 'all' | 'essential') {
   const secure = location.protocol === 'https:' ? '; Secure' : '';
   document.cookie = `${NAME}=${choice}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
@@ -57,7 +60,7 @@ export default function CookieConsent() {
   return (
     <div className="cookie" role="dialog" aria-label="Cookie choices">
       <p className="max-w-2xl text-sm text-muted">
-        <b className="text-ink">Cookies:</b> no ads. Visits and clicks are counted without cookies. One cookie stores this answer. If you accept, your browser also remembers your theme and colour.
+        <b className="text-ink">Cookies:</b> no ads. Visits and clicks are counted without cookies.{process.env.NEXT_PUBLIC_DATADOG_CLIENT_TOKEN ? ' If you accept, Datadog also records errors and page speed using a cookie.' : ''} One cookie stores this answer. If you accept, your browser also remembers your theme and colour.
       </p>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-primary" onClick={() => answer('all')}>Accept</button>
