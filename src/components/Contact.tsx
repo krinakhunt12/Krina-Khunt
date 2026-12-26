@@ -19,14 +19,6 @@ const Contact = () => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    // A build without the key cannot send, so hand the message to the visitor's email app instead.
-    if (!process.env.NEXT_PUBLIC_CONTACT_KEY && !SITE_KEY) {
-      const subject = encodeURIComponent(`New inquiry: ${data.get('inquiry_type')}`);
-      const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')} (${data.get('email')})`);
-      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-      toast('Opening your email app to send this');
-      return;
-    }
     const token = data.get('cf-turnstile-response');
     data.delete('cf-turnstile-response');
     if (SITE_KEY && !token) {

@@ -17,7 +17,7 @@ Content lives in `src/constants.ts`; articles are in `src/data/posts.ts` and the
 
 Copy `.env.example` to `.env.local` for local use. On Cloudflare, add `NEXT_PUBLIC_WEB3FORMS_KEY` as a **build** variable
 (Worker → Settings → Build), because its value is written into the site when it is built.
-Without it the form opens the visitor's email app instead. Get a key at https://web3forms.com.
+The form always sends through Web3Forms. Without the variable, the build uses the key in `next.config.ts`. Get a key at https://web3forms.com.
 
 ## Statistics (`/stats`)
 
