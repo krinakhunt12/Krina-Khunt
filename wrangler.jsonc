@@ -16,6 +16,8 @@
   // Must match "name" above, or the deploy fails.
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "krinakhunt" }],
   "observability": { "enabled": true },
+  // Without this, every deploy deletes the plain-text variables added in the dashboard.
+  "keep_vars": true,
   // Visit and click totals. The database is created by the first deploy.
   "durable_objects": { "bindings": [{ "name": "STATS", "class_name": "SiteStats" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SiteStats"] }],

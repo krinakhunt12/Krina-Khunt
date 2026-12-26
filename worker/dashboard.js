@@ -4,7 +4,7 @@ import { log } from './log.js';
 import { stats } from './stats.js';
 import { checks } from './checks.js';
 import { currentTheme, forgetTheme, paletteById } from './theme.js';
-import { RANGES, loginPage, panel } from './views.js';
+import { RANGES, loginPage, panel, setupPage } from './views.js';
 
 const HEADERS = {
   'Content-Type': 'text/html; charset=utf-8',
@@ -60,7 +60,13 @@ function csv(report, days) {
 }
 
 export async function admin(request, env, ctx) {
-  if (!account(env)) return new Response('Set the ADMIN_EMAIL and ADMIN_PASSWORD secrets to turn this page on.', { status: 503, headers: { ...HEADERS, 'Content-Type': 'text/plain' } });
+  if (!account(env)) {
+    const values = [
+      { symbol: 'Em', name: 'ADMIN_EMAIL', set: Boolean(env.ADMIN_EMAIL?.trim()) },
+      { symbol: 'Pw', name: 'ADMIN_PASSWORD', set: Boolean(env.ADMIN_PASSWORD || env.STATS_PASSWORD) },
+    ];
+    return new Response(setupPage(await currentTheme(env), values), { status: 503, headers: HEADERS });
+  }
 
   const url = new URL(request.url);
   const asked = Number(url.searchParams.get('days'));

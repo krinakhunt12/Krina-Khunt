@@ -52,8 +52,10 @@ const Contact = () => {
     try {
       let key = process.env.NEXT_PUBLIC_CONTACT_KEY;
       if (SITE_KEY) {
-        const check = await fetch('/api/contact-check', { method: 'POST', body: JSON.stringify({ token }) }).then(r => r.json());
-        if (!check.ok) throw new Error('not verified');
+        const res = await fetch('/api/contact-check', { method: 'POST', body: JSON.stringify({ token }) });
+        const check = await res.json();
+        // 503 means the Worker has no secret to check with. That is a setup gap, not a bot, so the message still goes.
+        if (!check.ok && res.status !== 503) throw new Error('not verified');
         key = check.key || key;
       }
       data.append('access_key', key!);

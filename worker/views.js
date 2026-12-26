@@ -32,6 +32,13 @@ input{width:100%;padding:.65rem .8rem;background:var(--bg);color:var(--ink);bord
 .primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600;padding:.7rem}
 .error{color:#ff8f8f}
 .brand{display:flex;gap:.75rem;align-items:center;font-size:1.05rem}
+.setup{width:100%;max-width:30rem;display:grid;gap:1.25rem;padding:2rem;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px}
+.setup ul{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.setup ul li{display:flex;gap:1rem;align-items:center;padding:.75rem;border:1px dashed var(--line);border-radius:10px;overflow-wrap:anywhere}
+.setup ul li.on{border-style:solid;border-color:var(--accent)}
+.setup ul b{flex:none;display:grid;place-items:center;width:3.25rem;height:3.25rem;border:1px solid currentColor;border-radius:8px;font-size:1.4rem}
+.setup li.on b,.setup li.on small{color:var(--accent)}.setup li.off b,.setup li.off small{color:#f5c26b}
+.setup small{display:block}.setup ol{margin:0;padding-left:1.2rem}.setup .button{text-align:center}
 
 .shell{display:grid;grid-template-columns:15rem minmax(0,1fr);min-height:100vh}
 aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:1.5rem;padding:1.25rem;background:var(--card);border-right:1px solid var(--line)}
@@ -85,6 +92,13 @@ ${error ? `<p class="error" role="alert">${error}</p>` : ''}
 <label>Email<input type="email" name="email" autocomplete="username" maxlength="200" required autofocus></label>
 <label>Password<input type="password" name="password" autocomplete="current-password" maxlength="200" required></label>
 <button type="submit" class="primary">Sign in</button></form></div>`);
+
+/** Shown until both sign-in values exist. It says which are missing, never what they hold. */
+export const setupPage = (theme, values) => layout(theme, 'Admin setup', `<div class="login"><div class="setup">
+<div class="brand"><img src="/favicon.svg" alt="" width="44" height="44"><div><h2>Krina's lab is locked</h2><p class="muted">Two ingredients are needed before anyone can sign in.</p></div></div>
+<ul>${values.map(v => `<li class="${v.set ? 'on' : 'off'}"><b>${v.symbol}</b><span><code>${v.name}</code><small>${v.set ? '● Added' : '○ Missing'}</small></span></li>`).join('')}</ul>
+<ol class="muted"><li>Cloudflare → Workers &amp; Pages → krinakhunt → Settings</li><li>Variables and Secrets → Add (not the Build section)</li><li>Type <strong>Secret</strong>, then press Deploy</li></ol>
+<a class="button" href="/admin">Check again</a></div></div>`);
 
 /** One headline figure, drawn as an element tile. */
 function tile(symbol, name, now, before, days) {
