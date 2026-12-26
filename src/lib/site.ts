@@ -13,13 +13,15 @@ export const SITE = {
 export const absolute = (path: string) => (path.startsWith('http') ? path : `${SITE.url}${path}`);
 
 /** Per-page metadata with matching canonical, Open Graph and Twitter values. */
-export function pageMeta(title: string, description: string, path: string): Metadata {
+export function pageMeta(title: string, description: string, path: string, preview = description): Metadata {
+  // `preview` is the line under a shared link (WhatsApp, LinkedIn); `description` is for search results.
+  const shared = path === '/' ? SITE.title : `${title} | ${SITE.name}`;
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: 'website', siteName: SITE.name, locale: 'en_IN', url: path, title: `${title} | ${SITE.name}`, description, images: ['/opengraph-image?v=2'] },
-    twitter: { card: 'summary_large_image', title: `${title} | ${SITE.name}`, description, images: ['/opengraph-image?v=2'] },
+    openGraph: { type: 'website', siteName: SITE.name, locale: 'en_IN', url: path, title: shared, description: preview, images: ['/opengraph-image?v=2'] },
+    twitter: { card: 'summary_large_image', title: shared, description: preview, images: ['/opengraph-image?v=2'] },
   };
 }
 

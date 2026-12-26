@@ -5,7 +5,7 @@ import SectionHead from '@/components/SectionHead';
 import { FAQ_ITEMS } from '@/constants';
 import { breadcrumbs, pageMeta } from '@/lib/site';
 
-export const metadata = pageMeta('Contact: hire a full stack developer', 'Contact Krina Khunt in Ahmedabad about full stack roles, freelance React and Next.js projects or machine learning integrations.', '/contact');
+export const metadata = pageMeta('Contact: hire a full stack developer', 'Contact Krina Khunt in Ahmedabad about full stack roles, freelance React and Next.js projects or machine learning integrations.', '/contact', 'Hiring, or have something to build? Send me a message.');
 
 const faq = {
   '@context': 'https://schema.org',

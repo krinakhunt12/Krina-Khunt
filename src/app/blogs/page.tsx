@@ -6,7 +6,7 @@ import { BLOG_POSTS } from '@/constants';
 import { byNewest, isoDate } from '@/lib/date';
 import { SITE, breadcrumbs, pageMeta } from '@/lib/site';
 
-export const metadata = pageMeta('Writing on AI, computer vision and the web', 'Articles by Krina Khunt on agriculture AI, computer vision, FastAPI, the MERN stack and modern web engineering.', '/blogs');
+export const metadata = pageMeta('Writing on AI, computer vision and the web', 'Articles by Krina Khunt on agriculture AI, computer vision, FastAPI, the MERN stack and modern web engineering.', '/blogs', 'Short notes on computer vision, web speed and what my projects are built with.');
 
 export default function Blogs() {
   return (

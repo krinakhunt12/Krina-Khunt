@@ -16,7 +16,7 @@ const signature = Bodoni_Moda({ subsets: ['latin'], style: 'italic', variable: '
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' });
 
 export const metadata: Metadata = {
-  ...pageMeta('Full Stack Developer', SITE.description, '/'),
+  ...pageMeta('Full Stack Developer', SITE.description, '/', 'Web apps in React and Node.js, plus AI that spots plant disease. See my work.'),
   metadataBase: new URL(SITE.url),
   title: { default: SITE.title, template: `%s | ${SITE.name}` },
   authors: [{ name: SITE.name, url: SITE.url }],

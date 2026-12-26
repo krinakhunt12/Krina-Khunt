@@ -7,7 +7,7 @@ import SectionHead from '@/components/SectionHead';
 import { METHODOLOGIES } from '@/constants';
 import { breadcrumbs, pageMeta } from '@/lib/site';
 
-export const metadata = pageMeta('Skills: React, Next.js, Node.js and Python', "Krina Khunt's skills as an interactive periodic table and 3D sphere: React, Next.js, TypeScript, Node.js, MongoDB, Python and machine learning, each linked to real projects.", '/skills');
+export const metadata = pageMeta('Skills: React, Next.js, Node.js and Python', "Krina Khunt's skills as an interactive periodic table and 3D sphere: React, Next.js, TypeScript, Node.js, MongoDB, Python and machine learning, each linked to real projects.", '/skills', 'My skills as a periodic table, each one linked to a real project.');
 
 export default function Skills() {
   return (

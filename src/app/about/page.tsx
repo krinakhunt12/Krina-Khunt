@@ -7,7 +7,7 @@ import SectionHead from '@/components/SectionHead';
 import { ABOUT_STORY, VALUES, EDUCATION, CERTIFICATIONS, PROFILE_FAQ } from '@/constants';
 import { SITE, breadcrumbs, pageMeta } from '@/lib/site';
 
-export const metadata = pageMeta('About: experience and education', 'Krina Khunt is a full stack developer at Codesmiths Technologies with a B.Tech in Information Technology from Silver Oak University and an interest in computer vision for farming.', '/about');
+export const metadata = pageMeta('About: experience and education', 'Krina Khunt is a full stack developer at Codesmiths Technologies with a B.Tech in Information Technology from Silver Oak University and an interest in computer vision for farming.', '/about', 'Who I am, where I work and what I have studied.');
 
 export default function About() {
   return (

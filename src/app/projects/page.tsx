@@ -6,7 +6,7 @@ import { PROCESS_STEPS, PROJECTS } from '@/constants';
 import { projectPath } from '@/lib/projects';
 import { SITE, absolute, breadcrumbs, pageMeta } from '@/lib/site';
 
-export const metadata = pageMeta('Projects: web apps and machine learning', 'E-commerce platforms, FastAPI file tools, a clinic website and machine learning projects including LeafGuard plant disease detection, built by Krina Khunt.', '/projects');
+export const metadata = pageMeta('Projects: web apps and machine learning', 'E-commerce platforms, FastAPI file tools, a clinic website and machine learning projects including LeafGuard plant disease detection, built by Krina Khunt.', '/projects', 'Ten projects: online stores, file tools, a clinic website and machine learning.');
 
 const list = {
   '@context': 'https://schema.org',
